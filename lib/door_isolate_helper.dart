@@ -1,0 +1,155 @@
+//	Class Door_isolateHelper automatically generated at 2026-11-29 09:13:54
+import '../core/q_hsm_helper.dart';
+import '../core/threaded_code_executor.dart';
+
+class Door_isolateHelper {
+	final QHsmHelper	helper_ = QHsmHelper('Door');
+
+	Door_isolateHelper() {
+		createHelper();
+	}
+
+	//void doorEntry([Object? data]) {
+	//}
+
+	//void doorInit([Object? data]) {
+	//}
+
+	//void idleEntry([Object? data]) {
+	//}
+
+	void idleCheckstate([Object? data]) {
+	}
+
+	//void checkingEntry([Object? data]) {
+	//}
+
+	void idleReset([Object? data]) {
+	}
+
+	//void idleExit([Object? data]) {
+	//}
+
+	//void openedExit([Object? data]) {
+	//}
+
+	void openedClose([Object? data]) {
+	}
+
+	//void closedEntry([Object? data]) {
+	//}
+
+	//void closedExit([Object? data]) {
+	//}
+
+	void closedOpen([Object? data]) {
+	}
+
+	//void openedEntry([Object? data]) {
+	//}
+
+	//void checkingExit([Object? data]) {
+	//}
+
+	void checkingIsopen([Object? data]) {
+	}
+
+	void checkingIsclose([Object? data]) {
+	}
+
+	void checkingIsunknown([Object? data]) {
+	}
+
+	void init() {
+		helper_.post('init');
+	}
+
+	void run(String eventName) {
+		helper_.post(eventName);
+	}
+
+	String state() {
+		return helper_.getState();
+	}
+
+	void createHelper() {
+		helper_.insert('Door', 'init', ThreadedCodeExecutor(helper_, 'Idle', [
+			//doorEntry,
+			//doorInit,
+			//idleEntry,
+		]));
+		helper_.insert('Idle', 'CheckState', ThreadedCodeExecutor(helper_, 'Checking', [
+			idleCheckstate,
+			//checkingEntry,
+		]));
+		helper_.insert('Idle', 'Reset', ThreadedCodeExecutor(helper_, 'Idle', [
+			idleReset,
+			//idleExit,
+			//doorInit,
+			//idleEntry,
+		]));
+		helper_.insert('Opened', 'CheckState', ThreadedCodeExecutor(helper_, 'Checking', [
+			idleCheckstate,
+			//openedExit,
+			//checkingEntry,
+		]));
+		helper_.insert('Opened', 'Reset', ThreadedCodeExecutor(helper_, 'Idle', [
+			idleReset,
+			//openedExit,
+			//idleExit,
+			//doorInit,
+			//idleEntry,
+		]));
+		helper_.insert('Opened', 'Close', ThreadedCodeExecutor(helper_, 'Closed', [
+			openedClose,
+			//openedExit,
+			//closedEntry,
+		]));
+		helper_.insert('Closed', 'CheckState', ThreadedCodeExecutor(helper_, 'Checking', [
+			idleCheckstate,
+			//closedExit,
+			//checkingEntry,
+		]));
+		helper_.insert('Closed', 'Reset', ThreadedCodeExecutor(helper_, 'Idle', [
+			idleReset,
+			//closedExit,
+			//idleExit,
+			//doorInit,
+			//idleEntry,
+		]));
+		helper_.insert('Closed', 'Open', ThreadedCodeExecutor(helper_, 'Opened', [
+			closedOpen,
+			//closedExit,
+			//openedEntry,
+		]));
+		helper_.insert('Checking', 'CheckState', ThreadedCodeExecutor(helper_, 'Checking', [
+			idleCheckstate,
+			//checkingExit,
+			//checkingEntry,
+		]));
+		helper_.insert('Checking', 'Reset', ThreadedCodeExecutor(helper_, 'Idle', [
+			idleReset,
+			//checkingExit,
+			//idleExit,
+			//doorInit,
+			//idleEntry,
+		]));
+		helper_.insert('Checking', 'IsOpen', ThreadedCodeExecutor(helper_, 'Opened', [
+			checkingIsopen,
+			//checkingExit,
+			//openedEntry,
+		]));
+		helper_.insert('Checking', 'IsClose', ThreadedCodeExecutor(helper_, 'Closed', [
+			checkingIsclose,
+			//checkingExit,
+			//closedEntry,
+		]));
+		helper_.insert('Checking', 'IsUnknown', ThreadedCodeExecutor(helper_, 'Idle', [
+			checkingIsunknown,
+			//checkingExit,
+			//idleExit,
+			//doorInit,
+			//idleEntry,
+		]));
+	}
+}
