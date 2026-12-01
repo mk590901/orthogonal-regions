@@ -12,7 +12,7 @@ import 'package:ortogonal_regions/door_isolate_helper.dart';
 // import 'package:parser_hsm_2/compiler_infix_postfix.dart';
 // import 'package:parser_hsm_2/tokens/tokens.dart';
 
-void main(){
+void main() {
   test('Door_isolateHelper', ()  async  {
     Door_isolateHelper hsmHelper = Door_isolateHelper();
     expect(hsmHelper.state(), 'Door');
@@ -54,14 +54,40 @@ void main(){
     expect(hsmHelper.state(), 'Idle');
   });
 
-  test('DoorController', () async {
+  test('DoorController.init.unknown', () async {
     DoorController doorController = DoorController();
     expect(doorController,isNotNull);
+    doorController.init();
     await Future.delayed(Duration.zero);
-    expect(doorController.stateMachineState(), 'Checking');
+    expect(doorController.stateMachineState(), 'Idle');
 
+  });
 
-   });
+  test('DoorController.init.closed', () async {
+    DoorController doorController = DoorController();
+    expect(doorController,isNotNull);
+    doorController.setDoorState(DoorState.close);
+    doorController.init();
+    await Future.delayed(Duration.zero);
+    expect(doorController.stateMachineState(), 'Closed');
+    doorController.post('Open');
+    await Future.delayed(Duration.zero);
+    expect(doorController.stateMachineState(), 'Opened');
+
+  });
+
+  test('DoorController.init.opened', () async {
+    DoorController doorController = DoorController();
+    expect(doorController,isNotNull);
+    doorController.setDoorState(DoorState.open);
+    doorController.init();
+    await Future.delayed(Duration.zero);
+    expect(doorController.stateMachineState(), 'Opened');
+    doorController.post('Close');
+    await Future.delayed(Duration.zero);
+    expect(doorController.stateMachineState(), 'Closed');
+
+  });
 
 }
 

@@ -1,13 +1,19 @@
 //	Class Door_isolateHelper automatically generated at 2026-11-29 09:13:54
 import '../core/q_hsm_helper.dart';
 import '../core/threaded_code_executor.dart';
+import 'door_controller.dart';
 
 class Door_isolateHelper {
 	final QHsmHelper	helper_ = QHsmHelper('Door');
+  late DoorController? doorController_ = null;
 
 	Door_isolateHelper() {
 		createHelper();
 	}
+
+  void setController(DoorController doorController) {
+    doorController_ = doorController;
+  }
 
   void dispose() {
     helper_.dispose();
@@ -23,7 +29,21 @@ class Door_isolateHelper {
 	//}
 
 	void idleCheckstate([Object? data]) {
-	}
+    if (doorController_ == null) {
+      return;
+    }
+    if (doorController_?.doorState() == DoorState.unknown) {
+      helper_.post('IsUnknown');
+    }
+    else
+    if (doorController_?.doorState() == DoorState.close) {
+      helper_.post('IsClose');
+    }
+    else
+    if (doorController_?.doorState() == DoorState.open) {
+      helper_.post('IsOpen');
+    }
+  }
 
 	//void checkingEntry([Object? data]) {
 	//}
@@ -38,6 +58,10 @@ class Door_isolateHelper {
 	//}
 
 	void openedClose([Object? data]) {
+    if (doorController_ == null) {
+      return;
+    }
+    doorController_?.setDoorState(DoorState.close);
 	}
 
 	//void closedEntry([Object? data]) {
@@ -47,6 +71,10 @@ class Door_isolateHelper {
 	//}
 
 	void closedOpen([Object? data]) {
+    if (doorController_ == null) {
+      return;
+    }
+    doorController_?.setDoorState(DoorState.open);
 	}
 
 	//void openedEntry([Object? data]) {
