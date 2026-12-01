@@ -9,6 +9,10 @@ class Door_isolateHelper {
 		createHelper();
 	}
 
+  void dispose() {
+    helper_.dispose();
+  }
+
 	//void doorEntry([Object? data]) {
 	//}
 

@@ -7,7 +7,7 @@
 
 import 'package:flutter_test/flutter_test.dart';
 // import 'package:parser_hsm_2/operators.dart';
-// import 'package:parser_hsm_2/parser_controller.dart';
+import 'package:ortogonal_regions/door_controller.dart';
 import 'package:ortogonal_regions/door_isolate_helper.dart';
 // import 'package:parser_hsm_2/compiler_infix_postfix.dart';
 // import 'package:parser_hsm_2/tokens/tokens.dart';
@@ -54,27 +54,14 @@ void main(){
     expect(hsmHelper.state(), 'Idle');
   });
 
-  // test('ParserController One', () async {
-  //   ParserController parserController = ParserController(null,'ZwLight.Brightness >= 50', Operators(), nextStep);
-  //   expect(parserController,isNotNull);
-  //   parserController.parse();
-  //   await Future.delayed(Duration.zero);
-  //   expect(parserController.tokens.size(),3);
-  // });
+  test('DoorController', () async {
+    DoorController doorController = DoorController();
+    expect(doorController,isNotNull);
+    await Future.delayed(Duration.zero);
+    expect(doorController.stateMachineState(), 'Checking');
 
-  // test('ParserController Two', () async {
-  //   ParserController parserController = ParserController(null,'ZwLight.Brightness >= (50+4*8-BLE.Light.Brightness)', Operators(), nextStep);
-  //   expect(parserController,isNotNull);
-  //   parserController.parse();
-  //   await Future.delayed(Duration.zero);
-  //   expect(parserController.tokens.size(),11);
-  // });
+
+   });
 
 }
-
-// void nextStep(Tokens? tokens) {
-//   CompilerInfixPostfix compiler = CompilerInfixPostfix(tokens, Operators());
-//   Tokens? result  = compiler.compile();
-//   result?.trace("POSTFIX");
-// }
 
