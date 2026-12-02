@@ -1,15 +1,29 @@
 //	Class Cooking_isolateHelper automatically generated at 2026-12-01 14:52:29
 import '../core/q_hsm_helper.dart';
 import '../core/threaded_code_executor.dart';
+import 'cooking_controller.dart';
 
 class Cooking_isolateHelper {
 	final QHsmHelper	helper_ = QHsmHelper('Cooking');
+  late CookingController? cookingController_ = null;
 
 	Cooking_isolateHelper() {
 		createHelper();
 	}
 
-	//void cookingEntry([Object? data]) {
+  Door_isolateHelper() {
+    createHelper();
+  }
+
+  void setController(CookingController doorController) {
+    cookingController_ = doorController;
+  }
+
+  void dispose() {
+    helper_.dispose();
+  }
+
+  //void cookingEntry([Object? data]) {
 	//}
 
 	//void cookingInit([Object? data]) {

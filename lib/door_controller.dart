@@ -9,8 +9,6 @@ class DoorController {
 
   DoorController() {
     _stateMachine.setController(this);
-    // _stateMachine.init();
-    // _stateMachine.run('CheckState');
   }
 
   void init() {
@@ -37,6 +35,4 @@ class DoorController {
   void dispose() {
     _stateMachine?.dispose();
   }
-
-
 }
