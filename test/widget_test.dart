@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 // import 'package:parser_hsm_2/operators.dart';
 import 'package:ortogonal_regions/door_controller.dart';
 import 'package:ortogonal_regions/door_isolate_helper.dart';
+import 'package:ortogonal_regions/cooking_isolate_helper.dart';
 // import 'package:parser_hsm_2/compiler_infix_postfix.dart';
 // import 'package:parser_hsm_2/tokens/tokens.dart';
 
@@ -89,5 +90,60 @@ void main() {
 
   });
 
-}
+  test('Cooking_isolateHelper', ()  async  {
+    Cooking_isolateHelper hsmHelper = Cooking_isolateHelper();
+    expect(hsmHelper.state(), 'Cooking');
+    hsmHelper.init();
+    await Future.delayed(Duration.zero);
+    expect(hsmHelper.state(), 'Idle');
+    hsmHelper.run('Start');
+    await Future.delayed(Duration.zero);
+    expect(hsmHelper.state(), 'CheckDoor');
+    hsmHelper.run('Not_Ready');
+    await Future.delayed(Duration.zero);
+    expect(hsmHelper.state(), 'Idle');
+
+    hsmHelper.run('Start');
+    await Future.delayed(Duration.zero);
+    expect(hsmHelper.state(), 'CheckDoor');
+    hsmHelper.run('Ready_To_Start');
+    await Future.delayed(Duration.zero);
+    expect(hsmHelper.state(), 'Heating');
+    hsmHelper.run('Stop');
+    await Future.delayed(Duration.zero);
+    expect(hsmHelper.state(), 'Idle');
+
+    hsmHelper.run('Start');
+    await Future.delayed(Duration.zero);
+    expect(hsmHelper.state(), 'CheckDoor');
+    hsmHelper.run('Ready_To_Start');
+    await Future.delayed(Duration.zero);
+    expect(hsmHelper.state(), 'Heating');
+    hsmHelper.run('Time_Expired');
+    await Future.delayed(Duration.zero);
+    expect(hsmHelper.state(), 'Idle');
+
+    hsmHelper.run('Start');
+    await Future.delayed(Duration.zero);
+    expect(hsmHelper.state(), 'CheckDoor');
+    hsmHelper.run('Ready_To_Start');
+    await Future.delayed(Duration.zero);
+    expect(hsmHelper.state(), 'Heating');
+    hsmHelper.run('Reset');
+    await Future.delayed(Duration.zero);
+    expect(hsmHelper.state(), 'Idle');
+
+    hsmHelper.run('Start');
+    await Future.delayed(Duration.zero);
+    expect(hsmHelper.state(), 'CheckDoor');
+    hsmHelper.run('Ready_To_Start');
+    await Future.delayed(Duration.zero);
+    expect(hsmHelper.state(), 'Heating');
+    hsmHelper.run('Is_Opened');
+    await Future.delayed(Duration.zero);
+    expect(hsmHelper.state(), 'Idle');
+
+  });
+
+  }
 

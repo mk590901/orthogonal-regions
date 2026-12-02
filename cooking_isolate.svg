@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<svg x="0" y="0" width="585.0" height="674.9999999999999">
+  <rect x="0" y="0" width="585.0" height="674.9999999999999" style="fill:#ffffe6;"/>
+  <text x="45.0" y="45.0" style="fill:black;font-size:32px;font-weight:bold;">cooking_isolate</text>
+  <rect x="135.0" y="180.0" width="405.0" height="449.9999999999999" rx="12.0" ry="12.0" style="fill:none;stroke:black;stroke-width:1;"/>
+  <text x="140.0" y="195.0" style="fill:black;font-size:16px;font-weight:bold;">Cooking</text>
+  <rect x="180.0" y="225.0" width="315.0" height="360.0" rx="12.0" ry="12.0" style="fill:none;stroke:black;stroke-width:1;"/>
+  <text x="185.0" y="240.0" style="fill:black;font-size:16px;font-weight:bold;">Idle</text>
+  <rect x="225.0" y="315.0" width="135.0" height="90.0" rx="12.0" ry="12.0" style="fill:none;stroke:black;stroke-width:1;"/>
+  <text x="230.0" y="330.0" style="fill:black;font-size:16px;font-weight:bold;">CheckDoor</text>
+  <rect x="270.0" y="450.0" width="180.0" height="90.0" rx="12.0" ry="12.0" style="fill:none;stroke:black;stroke-width:1;"/>
+  <text x="275.0" y="465.0" style="fill:black;font-size:16px;font-weight:bold;">Heating</text>
+  <line x1="225.0" y1="135.0" x2="225.0" y2="180.0" style="stroke:black;stroke-width:1;"/>
+  <line x1="217.5" y1="172.5" x2="225.0" y2="180.0" style="stroke:black;stroke-width:1;"/>
+  <line x1="225.0" y1="180.0" x2="232.5" y2="172.5" style="stroke:black;stroke-width:1;"/>
+  <circle cx="225.0" cy="135.0" r="5.625" style="fill:black;"/>
+  <line x1="292.5" y1="135.0" x2="292.5" y2="225.0" style="stroke:black;stroke-width:1;"/>
+  <line x1="285.0" y1="217.5" x2="292.5" y2="225.0" style="stroke:black;stroke-width:1;"/>
+  <line x1="292.5" y1="225.0" x2="300.0" y2="217.5" style="stroke:black;stroke-width:1;"/>
+  <circle cx="292.5" cy="135.0" r="5.625" style="fill:black;"/>
+  <line x1="180.0" y1="270.0" x2="292.5" y2="270.0" style="stroke:black;stroke-width:1;"/>
+  <text x="188.0" y="266.0" style="fill:black;font-size:14px;text-anchor:start;">Start</text>
+  <line x1="292.5" y1="270.0" x2="292.5" y2="315.0" style="stroke:black;stroke-width:1;"/>
+  <text x="188.0" y="266.0" style="fill:black;font-size:14px;text-anchor:start;">Start</text>
+  <line x1="285.0" y1="307.5" x2="292.5" y2="315.0" style="stroke:black;stroke-width:1;"/>
+  <line x1="292.5" y1="315.0" x2="300.0" y2="307.5" style="stroke:black;stroke-width:1;"/>
+  <line x1="225.0" y1="360.0" x2="135.0" y2="360.0" style="stroke:black;stroke-width:1;"/>
+  <text x="217.0" y="356.0" style="fill:black;font-size:14px;text-anchor:end;">Not_Ready</text>
+  <line x1="142.5" y1="352.5" x2="135.0" y2="360.0" style="stroke:black;stroke-width:1;"/>
+  <line x1="135.0" y1="360.0" x2="142.5" y2="367.5" style="stroke:black;stroke-width:1;"/>
+  <line x1="180.0" y1="495.0" x2="135.0" y2="495.0" style="stroke:black;stroke-width:1;"/>
+  <text x="172.0" y="491.0" style="fill:black;font-size:14px;text-anchor:end;">Reset</text>
+  <line x1="142.5" y1="487.5" x2="135.0" y2="495.0" style="stroke:black;stroke-width:1;"/>
+  <line x1="135.0" y1="495.0" x2="142.5" y2="502.5" style="stroke:black;stroke-width:1;"/>
+  <line x1="315.0" y1="405.0" x2="315.0" y2="450.0" style="stroke:black;stroke-width:1;"/>
+  <text x="319.0" y="413.0" style="fill:black;font-size:14px;text-anchor:start;" transform="rotate(90 319.0 413.0)">Ready_To_Start</text>
+  <line x1="307.5" y1="442.5" x2="315.0" y2="450.0" style="stroke:black;stroke-width:1;"/>
+  <line x1="315.0" y1="450.0" x2="322.5" y2="442.5" style="stroke:black;stroke-width:1;"/>
+  <line x1="360.0" y1="540.0" x2="360.0" y2="629.9999999999999" style="stroke:black;stroke-width:1;"/>
+  <text x="364.0" y="548.0" style="fill:black;font-size:14px;text-anchor:start;" transform="rotate(90 364.0 548.0)">Stop,Time_Expired,Is_Opened</text>
+  <line x1="352.5" y1="622.4999999999999" x2="360.0" y2="629.9999999999999" style="stroke:black;stroke-width:1;"/>
+  <line x1="360.0" y1="629.9999999999999" x2="367.5" y2="622.4999999999999" style="stroke:black;stroke-width:1;"/>
+  <line x1="495.0" y1="382.5" x2="427.5" y2="382.5" style="stroke:black;stroke-width:1;"/>
+  <text x="487.0" y="378.5" style="fill:black;font-size:14px;text-anchor:end;">Is_Opened,Is_Closed,Is_Unknown</text>
+  <line x1="427.5" y1="382.5" x2="427.5" y2="225.0" style="stroke:black;stroke-width:1;"/>
+  <text x="487.0" y="378.5" style="fill:black;font-size:14px;text-anchor:end;">Is_Opened,Is_Closed,Is_Unknown</text>
+  <line x1="420.0" y1="232.5" x2="427.5" y2="225.0" style="stroke:black;stroke-width:1;"/>
+  <line x1="427.5" y1="225.0" x2="435.0" y2="232.5" style="stroke:black;stroke-width:1;"/>
+</svg>
