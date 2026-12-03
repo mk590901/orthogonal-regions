@@ -1,8 +1,6 @@
 import 'dart:async';
 import 'cooking_isolate_helper.dart';
 
-enum DoorState { unknown, open, close }
-
 class CookingController {
 
   final Cooking_isolateHelper _stateMachine = Cooking_isolateHelper();

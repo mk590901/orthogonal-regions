@@ -8,6 +8,7 @@
 import 'package:flutter_test/flutter_test.dart';
 // import 'package:parser_hsm_2/operators.dart';
 import 'package:ortogonal_regions/door_controller.dart';
+import 'package:ortogonal_regions/cooking_controller.dart';
 import 'package:ortogonal_regions/door_isolate_helper.dart';
 import 'package:ortogonal_regions/cooking_isolate_helper.dart';
 // import 'package:parser_hsm_2/compiler_infix_postfix.dart';
@@ -145,5 +146,15 @@ void main() {
 
   });
 
-  }
+
+  test('CookingController.init.opened', () async {
+    CookingController cookingController = CookingController();
+    expect(cookingController,isNotNull);
+    cookingController.init();
+    await Future.delayed(Duration.zero);
+    expect(cookingController.stateMachineState(), 'Idle');
+
+  });
+
+}
 
