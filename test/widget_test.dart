@@ -6,13 +6,10 @@
 // tree, read text, and verify that the values of widget properties are correct.
 
 import 'package:flutter_test/flutter_test.dart';
-// import 'package:parser_hsm_2/operators.dart';
 import 'package:ortogonal_regions/door_controller.dart';
 import 'package:ortogonal_regions/cooking_controller.dart';
 import 'package:ortogonal_regions/door_isolate_helper.dart';
 import 'package:ortogonal_regions/cooking_isolate_helper.dart';
-// import 'package:parser_hsm_2/compiler_infix_postfix.dart';
-// import 'package:parser_hsm_2/tokens/tokens.dart';
 
 void main() {
   test('Door_isolateHelper', ()  async  {

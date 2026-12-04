@@ -1,13 +1,14 @@
 import 'door_isolate_helper.dart';
+import 'state_machines_hub.dart';
 
 enum DoorState { unknown, open, close }
 
 class DoorController {
-
+  final StateMachineHub? _hub;
   final Door_isolateHelper _stateMachine = Door_isolateHelper();
   DoorState _doorState = DoorState.unknown;
 
-  DoorController() {
+  DoorController([this._hub]) {
     _stateMachine.setController(this);
   }
 
@@ -33,6 +34,6 @@ class DoorController {
   }
 
   void dispose() {
-    _stateMachine?.dispose();
+    _stateMachine.dispose();
   }
 }
