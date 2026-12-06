@@ -143,14 +143,63 @@ void main() {
 
   });
 
-
-  test('CookingController.init.opened', () async {
+  test('CookingController.init.Time_Expired', () async {
     CookingController cookingController = CookingController();
     expect(cookingController,isNotNull);
+    cookingController.setHeatingTime(5);
     cookingController.init();
     await Future.delayed(Duration.zero);
     expect(cookingController.stateMachineState(), 'Idle');
+    cookingController.post('Start');
+    await Future.delayed(Duration.zero);
+    expect(cookingController.stateMachineState(), 'CheckDoor');
+    cookingController.post('Ready_To_Start');
+    await Future.delayed(Duration.zero);
+    expect(cookingController.stateMachineState(), 'Heating');
+    await Future.delayed(Duration(seconds: 3));
+    expect(cookingController.stateMachineState(), 'Heating');
+    await Future.delayed(Duration(seconds: cookingController.heatingTime()+1));
+    expect(cookingController.stateMachineState(), 'Idle');
+  });
 
+  test('CookingController.init.Stop', () async {
+    CookingController cookingController = CookingController();
+    expect(cookingController,isNotNull);
+    cookingController.setHeatingTime(5);
+    cookingController.init();
+    await Future.delayed(Duration.zero);
+    expect(cookingController.stateMachineState(), 'Idle');
+    cookingController.post('Start');
+    await Future.delayed(Duration.zero);
+    expect(cookingController.stateMachineState(), 'CheckDoor');
+    cookingController.post('Ready_To_Start');
+    await Future.delayed(Duration.zero);
+    expect(cookingController.stateMachineState(), 'Heating');
+    await Future.delayed(Duration(seconds: 2));
+    expect(cookingController.stateMachineState(), 'Heating');
+    cookingController.post('Stop');
+    await Future.delayed(Duration.zero);
+    expect(cookingController.stateMachineState(), 'Idle');
+  });
+
+  test('CookingController.init.OpenDoor', () async {
+    CookingController cookingController = CookingController();
+    expect(cookingController,isNotNull);
+    cookingController.setHeatingTime(5);
+    cookingController.init();
+    await Future.delayed(Duration.zero);
+    expect(cookingController.stateMachineState(), 'Idle');
+    cookingController.post('Start');
+    await Future.delayed(Duration.zero);
+    expect(cookingController.stateMachineState(), 'CheckDoor');
+    cookingController.post('Ready_To_Start');
+    await Future.delayed(Duration.zero);
+    expect(cookingController.stateMachineState(), 'Heating');
+    await Future.delayed(Duration(seconds: 2));
+    expect(cookingController.stateMachineState(), 'Heating');
+    cookingController.post('Is_Opened');
+    await Future.delayed(Duration.zero);
+    expect(cookingController.stateMachineState(), 'Idle');
   });
 
 }

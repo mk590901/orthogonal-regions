@@ -39,6 +39,7 @@ class Cooking_isolateHelper {
 	//}
 
 	void idleReset([Object? data]) {
+    cookingController_?.finalHeating();
 	}
 
 	//void idleExit([Object? data]) {
@@ -57,6 +58,7 @@ class Cooking_isolateHelper {
 	//}
 
 	void heatingIs_opened([Object? data]) {
+    cookingController_?.finalHeating();
 	}
 
 	void heatingStop([Object? data]) {
@@ -72,6 +74,8 @@ class Cooking_isolateHelper {
 	}
 
 	void checkDoorReady_to_start([Object? data]) {
+    print ('Start heating');
+    cookingController_?.startHeating();
 	}
 
 	//void heatingEntry([Object? data]) {

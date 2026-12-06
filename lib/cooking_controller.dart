@@ -34,14 +34,21 @@ class CookingController {
   }
 
   void startHeating() {
+    print('CookingController.startHeating');
     _heatingTimer?.cancel();
-    _heatingTimer = Timer(Duration(seconds: _heatingTime), () {
-      post('Time_Expired');
-    });
+    startCountdown(_heatingTime);
   }
+
+  void stopHeating() {
+    print('CookingController.stopHeating');
+    _heatingTimer?.cancel();
+    _stateMachine.run('Stop');
+  }
+
 
   void finalHeating() {
     _heatingTimer?.cancel();
+    print('Cooking.finalHeating');
   }
 
   void dispose() {
@@ -55,15 +62,16 @@ class CookingController {
     // Printing the initial value
     print('Left: $_remainingTime s');
 
-    late final Timer timer;
-    timer = Timer.periodic(const Duration(seconds: 1), (_) {
+    //late final Timer timer;
+    _heatingTimer = Timer.periodic(const Duration(seconds: 1), (_) {
       _remainingTime--;
 
       if (_remainingTime > 0) {
         print('Left: $_remainingTime s');
       } else {
         print('Timer ended (0 s)');
-        timer.cancel(); // Stop timer
+        _heatingTimer?.cancel(); // Stop timer
+        _stateMachine.run('Time_Expired');
       }
     });
   }
