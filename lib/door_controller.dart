@@ -4,12 +4,16 @@ import 'state_machines_hub.dart';
 enum DoorState { unknown, open, close }
 
 class DoorController {
-  final StateMachineHub? _hub;
+  late StateMachinesHub? _hub = null;
   final Door_isolateHelper _stateMachine = Door_isolateHelper();
   DoorState _doorState = DoorState.unknown;
 
-  DoorController([this._hub]) {
+  DoorController() {
     _stateMachine.setController(this);
+  }
+
+  void setHub(StateMachinesHub? hub) {
+    _hub = hub;
   }
 
   void init() {
@@ -31,6 +35,10 @@ class DoorController {
 
   void post(String event) {
     _stateMachine.run(event);
+  }
+
+  void post2Hub(String event, [Object? data]) {
+    _hub?.post(event, data);
   }
 
   void dispose() {

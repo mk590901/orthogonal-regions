@@ -43,6 +43,7 @@ class Door_isolateHelper {
     if (doorController_?.doorState() == DoorState.open) {
       helper_.post('IsOpen');
     }
+    doorController_?.post2Hub('state', doorController_?.doorState());
   }
 
 	//void checkingEntry([Object? data]) {

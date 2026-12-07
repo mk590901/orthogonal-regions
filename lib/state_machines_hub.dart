@@ -3,7 +3,7 @@ import '../core/cross_event_wrapper.dart';
 import 'door_controller.dart';
 import 'cooking_controller.dart';
 
-class StateMachineHub {
+class StateMachinesHub {
 
   final DoorController _doorController;
   final CookingController _cookingController;
@@ -11,7 +11,9 @@ class StateMachineHub {
   final _eventController = StreamController<CrossEventWrapper>.broadcast();
   late StreamSubscription _subscription;
 
-  StateMachineHub (this._doorController, this._cookingController) {
+  StateMachinesHub (this._doorController, this._cookingController) {
+    _doorController.setHub(this);
+    _cookingController.setHub(this);
     createHandler();
   }
 
@@ -21,7 +23,26 @@ class StateMachineHub {
     });
   }
 
+  void init() {
+    _doorController.init();
+    _cookingController.init();
+  }
+
+  void post(String event, [Object? data]) {
+    _eventController.add(CrossEventWrapper(event, data));
+  }
+
   void processing(CrossEventWrapper eventWrapper) {
+    print('StateMachinesHub: [${eventWrapper.event()}->${eventWrapper.data()}]');
+  }
+
+  void dispose() {
+    print ('------- StateMachinesHub.dispose -------');
+
+    _subscription.cancel();
+    _eventController.close();
+    _doorController.dispose();
+    _cookingController.dispose();
 
   }
 

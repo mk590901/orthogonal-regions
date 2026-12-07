@@ -3,14 +3,18 @@ import 'cooking_isolate_helper.dart';
 import 'state_machines_hub.dart';
 
 class CookingController {
-  final StateMachineHub? _hub;
+  late StateMachinesHub? _hub;
   final Cooking_isolateHelper _stateMachine = Cooking_isolateHelper();
   Timer? _heatingTimer;
   late int _heatingTime;    //  Seconds
   late int _remainingTime;  //  Seconds
 
-  CookingController([this._hub]) {
+  CookingController() {
     _stateMachine.setController(this);
+  }
+
+  void setHub(StateMachinesHub? hub) {
+    _hub = hub;
   }
 
   void setHeatingTime(int time) {

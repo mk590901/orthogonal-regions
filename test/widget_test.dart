@@ -10,6 +10,7 @@ import 'package:ortogonal_regions/door_controller.dart';
 import 'package:ortogonal_regions/cooking_controller.dart';
 import 'package:ortogonal_regions/door_isolate_helper.dart';
 import 'package:ortogonal_regions/cooking_isolate_helper.dart';
+import 'package:ortogonal_regions/state_machines_hub.dart';
 
 void main() {
   group('All tests', () {
@@ -201,8 +202,33 @@ void main() {
       expect(cookingController.stateMachineState(), 'Idle');
     });
 
+    // test('hub.messages', () async {
+    // });
 
+    test('hub.door.unknown', () async {
+      CookingController cookingController = CookingController();
+      expect(cookingController, isNotNull);
+      cookingController.setHeatingTime(5);
+      DoorController doorController = DoorController();
+      expect(doorController, isNotNull);
 
+      StateMachinesHub hub = StateMachinesHub(doorController, cookingController);
+      expect(hub, isNotNull);
+
+      hub.init();
+      await Future.delayed(Duration.zero);
+
+      expect(doorController.stateMachineState(), 'Idle');
+      expect(cookingController.stateMachineState(), 'Idle');
+
+      doorController.setDoorState(DoorState.close);
+      doorController.post('CheckState');
+      await Future.delayed(Duration.zero);
+      expect(doorController.stateMachineState(), 'Closed');
+
+      hub.dispose();
+
+    });
 
   });
 }
