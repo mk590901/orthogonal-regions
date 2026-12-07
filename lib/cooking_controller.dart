@@ -19,6 +19,7 @@ class CookingController {
 
   void setHeatingTime(int time) {
     _heatingTime = time;
+    _remainingTime = _heatingTime;
   }
 
   int heatingTime() {
@@ -40,7 +41,7 @@ class CookingController {
   void startHeating() {
     print('CookingController.startHeating');
     _heatingTimer?.cancel();
-    startCountdown(_heatingTime);
+    startCountdown(/*_heatingTime*/);
   }
 
   void stopHeating() {
@@ -60,8 +61,8 @@ class CookingController {
     _stateMachine.dispose();
   }
 
-  void startCountdown(int seconds) {
-    _remainingTime = seconds;
+  void startCountdown(/*int seconds*/) {
+   // _remainingTime = seconds;
 
     // Printing the initial value
     print('Left: $_remainingTime s');
@@ -74,6 +75,7 @@ class CookingController {
         print('Left: $_remainingTime s');
       } else {
         print('Timer ended (0 s)');
+        _remainingTime = _heatingTime;
         _heatingTimer?.cancel(); // Stop timer
         _stateMachine.run('Time_Expired');
       }
