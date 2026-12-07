@@ -200,5 +200,9 @@ void main() {
       await Future.delayed(Duration.zero);
       expect(cookingController.stateMachineState(), 'Idle');
     });
+
+
+
+
   });
 }
