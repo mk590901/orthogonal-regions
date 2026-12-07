@@ -202,9 +202,6 @@ void main() {
       expect(cookingController.stateMachineState(), 'Idle');
     });
 
-    // test('hub.messages', () async {
-    // });
-
     test('hub.door.unknown', () async {
       CookingController cookingController = CookingController();
       expect(cookingController, isNotNull);
@@ -225,6 +222,15 @@ void main() {
       doorController.post('CheckState');
       await Future.delayed(Duration.zero);
       expect(doorController.stateMachineState(), 'Closed');
+
+      cookingController.start();
+
+      await Future.delayed(Duration.zero);
+      expect(cookingController.stateMachineState(), 'Heating');
+      await Future.delayed(
+        Duration(seconds: cookingController.heatingTime() + 1),
+      );
+      expect(cookingController.stateMachineState(), 'Idle');
 
       hub.dispose();
 

@@ -7,6 +7,7 @@ class StateMachinesHub {
 
   final DoorController _doorController;
   final CookingController _cookingController;
+  late  DoorState _doorState = DoorState.unknown;
 
   final _eventController = StreamController<CrossEventWrapper>.broadcast();
   late StreamSubscription _subscription;
@@ -34,6 +35,11 @@ class StateMachinesHub {
 
   void processing(CrossEventWrapper eventWrapper) {
     print('StateMachinesHub: [${eventWrapper.event()}->${eventWrapper.data()}]');
+    _doorState = eventWrapper.data() as DoorState;
+  }
+
+  DoorState doorState() {
+    return _doorState;
   }
 
   void dispose() {

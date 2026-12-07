@@ -2,6 +2,7 @@
 import '../core/q_hsm_helper.dart';
 import '../core/threaded_code_executor.dart';
 import 'cooking_controller.dart';
+import 'door_controller.dart';
 
 class Cooking_isolateHelper {
 	final QHsmHelper	helper_ = QHsmHelper('Cooking');
@@ -33,7 +34,30 @@ class Cooking_isolateHelper {
 	//}
 
 	void idleStart([Object? data]) {
-	}
+
+    //print ('------- idleStart -------');
+
+    if (cookingController_ == null) {
+      return;
+    }
+
+    DoorState doorState = cookingController_?.doorState() ?? DoorState.undefine;
+
+    //print ('------- idleStart DoorState-> $doorState -------');
+
+    if (doorState == DoorState.unknown) {
+      helper_.post('Not_Ready');
+    }
+    else
+    if (doorState == DoorState.close) {
+      helper_.post('Ready_To_Start');
+    }
+    else
+    if (doorState == DoorState.open) {
+      helper_.post('Not_Ready');
+    }
+
+  }
 
 	//void checkDoorEntry([Object? data]) {
 	//}
