@@ -12,195 +12,193 @@ import 'package:ortogonal_regions/door_isolate_helper.dart';
 import 'package:ortogonal_regions/cooking_isolate_helper.dart';
 
 void main() {
-  test('Door_isolateHelper', ()  async  {
-    Door_isolateHelper hsmHelper = Door_isolateHelper();
-    expect(hsmHelper.state(), 'Door');
-    hsmHelper.init();
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Idle');
-    hsmHelper.run('CheckState');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Checking');
-    hsmHelper.run('IsUnknown'); //
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Idle');
-    hsmHelper.run('CheckState');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Checking');
-    hsmHelper.run('IsClose');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Closed');
-    hsmHelper.run('Open');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Opened');
-    hsmHelper.run('Close');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Closed');
-    hsmHelper.run('Reset');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Idle');
-    hsmHelper.run('CheckState');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Checking');
-    hsmHelper.run('IsOpen');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Opened');
-    hsmHelper.run('Close');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Closed');
-    hsmHelper.run('Reset');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Idle');
+  group('All tests', () {
+    test('Door_isolateHelper', () async {
+      Door_isolateHelper hsmHelper = Door_isolateHelper();
+      expect(hsmHelper.state(), 'Door');
+      hsmHelper.init();
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Idle');
+      hsmHelper.run('CheckState');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Checking');
+      hsmHelper.run('IsUnknown'); //
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Idle');
+      hsmHelper.run('CheckState');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Checking');
+      hsmHelper.run('IsClose');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Closed');
+      hsmHelper.run('Open');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Opened');
+      hsmHelper.run('Close');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Closed');
+      hsmHelper.run('Reset');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Idle');
+      hsmHelper.run('CheckState');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Checking');
+      hsmHelper.run('IsOpen');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Opened');
+      hsmHelper.run('Close');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Closed');
+      hsmHelper.run('Reset');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Idle');
+    });
+
+    test('DoorController.init.unknown', () async {
+      DoorController doorController = DoorController();
+      expect(doorController, isNotNull);
+      doorController.init();
+      await Future.delayed(Duration.zero);
+      expect(doorController.stateMachineState(), 'Idle');
+    });
+
+    test('DoorController.init.closed', () async {
+      DoorController doorController = DoorController();
+      expect(doorController, isNotNull);
+      doorController.setDoorState(DoorState.close);
+      doorController.init();
+      await Future.delayed(Duration.zero);
+      expect(doorController.stateMachineState(), 'Closed');
+      doorController.post('Open');
+      await Future.delayed(Duration.zero);
+      expect(doorController.stateMachineState(), 'Opened');
+    });
+
+    test('DoorController.init.opened', () async {
+      DoorController doorController = DoorController();
+      expect(doorController, isNotNull);
+      doorController.setDoorState(DoorState.open);
+      doorController.init();
+      await Future.delayed(Duration.zero);
+      expect(doorController.stateMachineState(), 'Opened');
+      doorController.post('Close');
+      await Future.delayed(Duration.zero);
+      expect(doorController.stateMachineState(), 'Closed');
+    });
+
+    test('Cooking_isolateHelper', () async {
+      Cooking_isolateHelper hsmHelper = Cooking_isolateHelper();
+      expect(hsmHelper.state(), 'Cooking');
+      hsmHelper.init();
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Idle');
+      hsmHelper.run('Start');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'CheckDoor');
+      hsmHelper.run('Not_Ready');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Idle');
+
+      hsmHelper.run('Start');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'CheckDoor');
+      hsmHelper.run('Ready_To_Start');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Heating');
+      hsmHelper.run('Stop');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Idle');
+
+      hsmHelper.run('Start');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'CheckDoor');
+      hsmHelper.run('Ready_To_Start');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Heating');
+      hsmHelper.run('Time_Expired');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Idle');
+
+      hsmHelper.run('Start');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'CheckDoor');
+      hsmHelper.run('Ready_To_Start');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Heating');
+      hsmHelper.run('Reset');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Idle');
+
+      hsmHelper.run('Start');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'CheckDoor');
+      hsmHelper.run('Ready_To_Start');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Heating');
+      hsmHelper.run('Is_Opened');
+      await Future.delayed(Duration.zero);
+      expect(hsmHelper.state(), 'Idle');
+    });
+
+    test('CookingController.init.Time_Expired', () async {
+      CookingController cookingController = CookingController();
+      expect(cookingController, isNotNull);
+      cookingController.setHeatingTime(5);
+      cookingController.init();
+      await Future.delayed(Duration.zero);
+      expect(cookingController.stateMachineState(), 'Idle');
+      cookingController.post('Start');
+      await Future.delayed(Duration.zero);
+      expect(cookingController.stateMachineState(), 'CheckDoor');
+      cookingController.post('Ready_To_Start');
+      await Future.delayed(Duration.zero);
+      expect(cookingController.stateMachineState(), 'Heating');
+      await Future.delayed(Duration(seconds: 3));
+      expect(cookingController.stateMachineState(), 'Heating');
+      await Future.delayed(
+        Duration(seconds: cookingController.heatingTime() + 1),
+      );
+      expect(cookingController.stateMachineState(), 'Idle');
+    });
+
+    test('CookingController.init.Stop', () async {
+      CookingController cookingController = CookingController();
+      expect(cookingController, isNotNull);
+      cookingController.setHeatingTime(5);
+      cookingController.init();
+      await Future.delayed(Duration.zero);
+      expect(cookingController.stateMachineState(), 'Idle');
+      cookingController.post('Start');
+      await Future.delayed(Duration.zero);
+      expect(cookingController.stateMachineState(), 'CheckDoor');
+      cookingController.post('Ready_To_Start');
+      await Future.delayed(Duration.zero);
+      expect(cookingController.stateMachineState(), 'Heating');
+      await Future.delayed(Duration(seconds: 2));
+      expect(cookingController.stateMachineState(), 'Heating');
+      cookingController.post('Stop');
+      await Future.delayed(Duration.zero);
+      expect(cookingController.stateMachineState(), 'Idle');
+    });
+
+    test('CookingController.init.OpenDoor', () async {
+      CookingController cookingController = CookingController();
+      expect(cookingController, isNotNull);
+      cookingController.setHeatingTime(5);
+      cookingController.init();
+      await Future.delayed(Duration.zero);
+      expect(cookingController.stateMachineState(), 'Idle');
+      cookingController.post('Start');
+      await Future.delayed(Duration.zero);
+      expect(cookingController.stateMachineState(), 'CheckDoor');
+      cookingController.post('Ready_To_Start');
+      await Future.delayed(Duration.zero);
+      expect(cookingController.stateMachineState(), 'Heating');
+      await Future.delayed(Duration(seconds: 2));
+      expect(cookingController.stateMachineState(), 'Heating');
+      cookingController.post('Is_Opened');
+      await Future.delayed(Duration.zero);
+      expect(cookingController.stateMachineState(), 'Idle');
+    });
   });
-
-  test('DoorController.init.unknown', () async {
-    DoorController doorController = DoorController();
-    expect(doorController,isNotNull);
-    doorController.init();
-    await Future.delayed(Duration.zero);
-    expect(doorController.stateMachineState(), 'Idle');
-
-  });
-
-  test('DoorController.init.closed', () async {
-    DoorController doorController = DoorController();
-    expect(doorController,isNotNull);
-    doorController.setDoorState(DoorState.close);
-    doorController.init();
-    await Future.delayed(Duration.zero);
-    expect(doorController.stateMachineState(), 'Closed');
-    doorController.post('Open');
-    await Future.delayed(Duration.zero);
-    expect(doorController.stateMachineState(), 'Opened');
-
-  });
-
-  test('DoorController.init.opened', () async {
-    DoorController doorController = DoorController();
-    expect(doorController,isNotNull);
-    doorController.setDoorState(DoorState.open);
-    doorController.init();
-    await Future.delayed(Duration.zero);
-    expect(doorController.stateMachineState(), 'Opened');
-    doorController.post('Close');
-    await Future.delayed(Duration.zero);
-    expect(doorController.stateMachineState(), 'Closed');
-
-  });
-
-  test('Cooking_isolateHelper', ()  async  {
-    Cooking_isolateHelper hsmHelper = Cooking_isolateHelper();
-    expect(hsmHelper.state(), 'Cooking');
-    hsmHelper.init();
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Idle');
-    hsmHelper.run('Start');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'CheckDoor');
-    hsmHelper.run('Not_Ready');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Idle');
-
-    hsmHelper.run('Start');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'CheckDoor');
-    hsmHelper.run('Ready_To_Start');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Heating');
-    hsmHelper.run('Stop');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Idle');
-
-    hsmHelper.run('Start');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'CheckDoor');
-    hsmHelper.run('Ready_To_Start');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Heating');
-    hsmHelper.run('Time_Expired');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Idle');
-
-    hsmHelper.run('Start');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'CheckDoor');
-    hsmHelper.run('Ready_To_Start');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Heating');
-    hsmHelper.run('Reset');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Idle');
-
-    hsmHelper.run('Start');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'CheckDoor');
-    hsmHelper.run('Ready_To_Start');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Heating');
-    hsmHelper.run('Is_Opened');
-    await Future.delayed(Duration.zero);
-    expect(hsmHelper.state(), 'Idle');
-
-  });
-
-  test('CookingController.init.Time_Expired', () async {
-    CookingController cookingController = CookingController();
-    expect(cookingController,isNotNull);
-    cookingController.setHeatingTime(5);
-    cookingController.init();
-    await Future.delayed(Duration.zero);
-    expect(cookingController.stateMachineState(), 'Idle');
-    cookingController.post('Start');
-    await Future.delayed(Duration.zero);
-    expect(cookingController.stateMachineState(), 'CheckDoor');
-    cookingController.post('Ready_To_Start');
-    await Future.delayed(Duration.zero);
-    expect(cookingController.stateMachineState(), 'Heating');
-    await Future.delayed(Duration(seconds: 3));
-    expect(cookingController.stateMachineState(), 'Heating');
-    await Future.delayed(Duration(seconds: cookingController.heatingTime()+1));
-    expect(cookingController.stateMachineState(), 'Idle');
-  });
-
-  test('CookingController.init.Stop', () async {
-    CookingController cookingController = CookingController();
-    expect(cookingController,isNotNull);
-    cookingController.setHeatingTime(5);
-    cookingController.init();
-    await Future.delayed(Duration.zero);
-    expect(cookingController.stateMachineState(), 'Idle');
-    cookingController.post('Start');
-    await Future.delayed(Duration.zero);
-    expect(cookingController.stateMachineState(), 'CheckDoor');
-    cookingController.post('Ready_To_Start');
-    await Future.delayed(Duration.zero);
-    expect(cookingController.stateMachineState(), 'Heating');
-    await Future.delayed(Duration(seconds: 2));
-    expect(cookingController.stateMachineState(), 'Heating');
-    cookingController.post('Stop');
-    await Future.delayed(Duration.zero);
-    expect(cookingController.stateMachineState(), 'Idle');
-  });
-
-  test('CookingController.init.OpenDoor', () async {
-    CookingController cookingController = CookingController();
-    expect(cookingController,isNotNull);
-    cookingController.setHeatingTime(5);
-    cookingController.init();
-    await Future.delayed(Duration.zero);
-    expect(cookingController.stateMachineState(), 'Idle');
-    cookingController.post('Start');
-    await Future.delayed(Duration.zero);
-    expect(cookingController.stateMachineState(), 'CheckDoor');
-    cookingController.post('Ready_To_Start');
-    await Future.delayed(Duration.zero);
-    expect(cookingController.stateMachineState(), 'Heating');
-    await Future.delayed(Duration(seconds: 2));
-    expect(cookingController.stateMachineState(), 'Heating');
-    cookingController.post('Is_Opened');
-    await Future.delayed(Duration.zero);
-    expect(cookingController.stateMachineState(), 'Idle');
-  });
-
 }
-
