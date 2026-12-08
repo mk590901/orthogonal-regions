@@ -4,11 +4,11 @@ import '../core/threaded_code_executor.dart';
 import 'cooking_controller.dart';
 import 'door_controller.dart';
 
-class Cooking_isolateHelper {
+class CookingHelper {
 	final QHsmHelper	helper_ = QHsmHelper('Cooking');
   late CookingController? cookingController_ = null;
 
-	Cooking_isolateHelper() {
+	CookingHelper() {
 		createHelper();
 	}
 

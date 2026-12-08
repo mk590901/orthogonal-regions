@@ -1,11 +1,11 @@
 import 'dart:async';
-import 'cooking_isolate_helper.dart';
+import 'cooking_helper.dart';
 import 'state_machines_hub.dart';
 import 'door_controller.dart';
 
 class CookingController {
   late StateMachinesHub? _hub = null;
-  final Cooking_isolateHelper _stateMachine = Cooking_isolateHelper();
+  final CookingHelper _stateMachine = CookingHelper();
   Timer? _heatingTimer;
   late int _heatingTime;    //  Seconds
   late int _remainingTime;  //  Seconds

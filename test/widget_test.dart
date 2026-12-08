@@ -8,15 +8,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ortogonal_regions/door_controller.dart';
 import 'package:ortogonal_regions/cooking_controller.dart';
-import 'package:ortogonal_regions/door_isolate_helper.dart';
-import 'package:ortogonal_regions/cooking_isolate_helper.dart';
+import 'package:ortogonal_regions/door_helper.dart';
+import 'package:ortogonal_regions/cooking_helper.dart';
 import 'package:ortogonal_regions/state_machines_hub.dart';
 
 void main() {
   group('All tests', () {
     test('Door_isolateHelper', () async {
       print ('* TEST "Door_isolateHelper" *');
-      Door_isolateHelper hsmHelper = Door_isolateHelper();
+      DoorHelper hsmHelper = DoorHelper();
       expect(hsmHelper.state(), 'Door');
       hsmHelper.init();
       await Future.delayed(Duration.zero);
@@ -93,7 +93,7 @@ void main() {
 
     test('Cooking_isolateHelper', () async {
       print ('* TEST "Cooking_isolateHelper" *');
-      Cooking_isolateHelper hsmHelper = Cooking_isolateHelper();
+      CookingHelper hsmHelper = CookingHelper();
       expect(hsmHelper.state(), 'Cooking');
       hsmHelper.init();
       await Future.delayed(Duration.zero);

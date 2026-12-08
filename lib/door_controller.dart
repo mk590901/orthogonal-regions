@@ -1,11 +1,11 @@
-import 'door_isolate_helper.dart';
+import 'door_helper.dart';
 import 'state_machines_hub.dart';
 
 enum DoorState { unknown, open, close, undefine }
 
 class DoorController {
   late StateMachinesHub? _hub = null;
-  final Door_isolateHelper _stateMachine = Door_isolateHelper();
+  final DoorHelper _stateMachine = DoorHelper();
   DoorState _doorState = DoorState.unknown;
 
   DoorController() {

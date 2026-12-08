@@ -3,11 +3,11 @@ import '../core/q_hsm_helper.dart';
 import '../core/threaded_code_executor.dart';
 import 'door_controller.dart';
 
-class Door_isolateHelper {
+class DoorHelper {
 	final QHsmHelper	helper_ = QHsmHelper('Door');
   late DoorController? doorController_ = null;
 
-	Door_isolateHelper() {
+	DoorHelper() {
 		createHelper();
 	}
 
