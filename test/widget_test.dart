@@ -15,6 +15,7 @@ import 'package:ortogonal_regions/state_machines_hub.dart';
 void main() {
   group('All tests', () {
     test('Door_isolateHelper', () async {
+      print ('* TEST "Door_isolateHelper" *');
       Door_isolateHelper hsmHelper = Door_isolateHelper();
       expect(hsmHelper.state(), 'Door');
       hsmHelper.init();
@@ -56,6 +57,7 @@ void main() {
     });
 
     test('DoorController.init.unknown', () async {
+      print ('* TEST "DoorController.init.unknown" *');
       DoorController doorController = DoorController();
       expect(doorController, isNotNull);
       doorController.init();
@@ -64,6 +66,7 @@ void main() {
     });
 
     test('DoorController.init.closed', () async {
+      print ('* TEST "DoorController.init.closed" *');
       DoorController doorController = DoorController();
       expect(doorController, isNotNull);
       doorController.setDoorState(DoorState.close);
@@ -76,6 +79,7 @@ void main() {
     });
 
     test('DoorController.init.opened', () async {
+      print ('* TEST "DoorController.init.opened" *');
       DoorController doorController = DoorController();
       expect(doorController, isNotNull);
       doorController.setDoorState(DoorState.open);
@@ -88,6 +92,7 @@ void main() {
     });
 
     test('Cooking_isolateHelper', () async {
+      print ('* TEST "Cooking_isolateHelper" *');
       Cooking_isolateHelper hsmHelper = Cooking_isolateHelper();
       expect(hsmHelper.state(), 'Cooking');
       hsmHelper.init();
@@ -101,6 +106,7 @@ void main() {
       expect(hsmHelper.state(), 'Idle');
 
       hsmHelper.run('Start');
+
       await Future.delayed(Duration.zero);
       expect(hsmHelper.state(), 'CheckDoor');
       hsmHelper.run('Ready_To_Start');
@@ -142,6 +148,7 @@ void main() {
     });
 
     test('CookingController.init.Time_Expired', () async {
+      print ('* TEST "CookingController.init.Time_Expired" *');
       CookingController cookingController = CookingController();
       expect(cookingController, isNotNull);
       cookingController.setHeatingTime(5);
@@ -163,6 +170,7 @@ void main() {
     });
 
     test('CookingController.init.Stop', () async {
+      print ('* TEST "CookingController.init.Stop" *');
       CookingController cookingController = CookingController();
       expect(cookingController, isNotNull);
       cookingController.setHeatingTime(5);
@@ -177,12 +185,13 @@ void main() {
       expect(cookingController.stateMachineState(), 'Heating');
       await Future.delayed(Duration(seconds: 2));
       expect(cookingController.stateMachineState(), 'Heating');
-      cookingController.post('Stop');
+      cookingController.stop();
       await Future.delayed(Duration.zero);
       expect(cookingController.stateMachineState(), 'Idle');
     });
 
     test('CookingController.init.OpenDoor', () async {
+      print ('* TEST "CookingController.init.OpenDoo" *');
       CookingController cookingController = CookingController();
       expect(cookingController, isNotNull);
       cookingController.setHeatingTime(5);
@@ -203,6 +212,7 @@ void main() {
     });
 
     test('hub.door.unknown', () async {
+      print ('* TEST "hub.door.unknown" *');
       CookingController cookingController = CookingController();
       expect(cookingController, isNotNull);
       cookingController.setHeatingTime(5);
