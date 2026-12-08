@@ -2,14 +2,21 @@
 import '../core/q_hsm_helper.dart';
 import '../core/threaded_code_executor.dart';
 import 'door_controller.dart';
+import 'door_controller_isolate.dart';
+import 'door_state.dart';
 
 class DoorHelper {
 	final QHsmHelper	helper_ = QHsmHelper('Door');
   late DoorController? doorController_ = null;
+  late DoorControllerIsolate? doorControllerIsolate_ = null;
 
 	DoorHelper() {
 		createHelper();
 	}
+
+  void setControllerIsolate(DoorControllerIsolate doorController) {
+    doorControllerIsolate_ = doorController;
+  }
 
   void setController(DoorController doorController) {
     doorController_ = doorController;

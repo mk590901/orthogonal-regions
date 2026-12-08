@@ -11,6 +11,7 @@ import 'package:ortogonal_regions/cooking_controller.dart';
 import 'package:ortogonal_regions/door_helper.dart';
 import 'package:ortogonal_regions/cooking_helper.dart';
 import 'package:ortogonal_regions/state_machines_hub.dart';
+import 'package:ortogonal_regions/door_state.dart';
 
 void main() {
   group('All tests', () {

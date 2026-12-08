@@ -3,6 +3,7 @@ import '../core/q_hsm_helper.dart';
 import '../core/threaded_code_executor.dart';
 import 'cooking_controller.dart';
 import 'door_controller.dart';
+import 'door_state.dart';
 
 class CookingHelper {
 	final QHsmHelper	helper_ = QHsmHelper('Cooking');

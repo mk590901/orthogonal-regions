@@ -2,6 +2,7 @@ import 'dart:async';
 import 'cooking_helper.dart';
 import 'state_machines_hub.dart';
 import 'door_controller.dart';
+import 'door_state.dart';
 
 class CookingController {
   late StateMachinesHub? _hub = null;

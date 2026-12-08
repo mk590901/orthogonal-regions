@@ -2,6 +2,7 @@ import 'dart:async';
 import '../core/cross_event_wrapper.dart';
 import 'door_controller.dart';
 import 'cooking_controller.dart';
+import 'door_state.dart';
 
 class StateMachinesHub {
 
