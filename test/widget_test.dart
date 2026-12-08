@@ -12,6 +12,7 @@ import 'package:ortogonal_regions/door_helper.dart';
 import 'package:ortogonal_regions/cooking_helper.dart';
 import 'package:ortogonal_regions/state_machines_hub.dart';
 import 'package:ortogonal_regions/door_state.dart';
+import 'package:ortogonal_regions/door_controller_proxy.dart';
 
 void main() {
   group('All tests', () {
@@ -246,6 +247,46 @@ void main() {
       hub.dispose();
 
     });
+
+    test('DoorControllerProxy', () async {
+      print ('* TEST DoorControllerProxy" *');
+
+      final doorController = DoorControllerProxy(
+        onPost2Hub: (event, data) {
+          print('DoorControllerProxy: $event, $data');
+          //hub.post(event, data); // ваш настоящий hub на главном изоляте
+        },
+        onStateChanged: (state) {
+          print('Door state changed: $state');
+        },
+      );
+
+      await doorController.start();
+      doorController.init();
+      await Future.delayed(Duration.zero);
+      doorController.post('Open');
+// ...
+      doorController.dispose();
+
+    });
+
+      /*
+    final door = DoorControllerProxy(
+  onPost2Hub: (event, data) {
+    hub.post(event, data); // ваш настоящий hub на главном изоляте
+  },
+  onStateChanged: (state) {
+    print('Door state changed: $state');
+  },
+);
+
+await door.start();
+door.init();
+door.post('Open');
+// ...
+door.dispose();
+     */
+
 
   });
 }

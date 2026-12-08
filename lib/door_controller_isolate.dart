@@ -4,8 +4,6 @@ import 'door_helper.dart';
 import 'state_machines_hub.dart';
 import 'door_state.dart';
 
-//enum DoorState { unknown, open, close, undefine }
-
 class DoorControllerIsolate {
   late StateMachinesHub? _hub = null;
   final DoorHelper _stateMachine = DoorHelper();
@@ -31,7 +29,7 @@ class DoorControllerIsolate {
 
   void setDoorState(DoorState doorState) {
     _doorState = doorState;
-    // уведомляем главный изолят об изменении состояния
+    // Notifying the main isolate of a change in status.
     _mainPort?.send({
       'type': 'stateChanged',
       'state': doorState.index,
@@ -51,15 +49,19 @@ class DoorControllerIsolate {
   void dispose() => _stateMachine.dispose();
 }
 
-// Точка входа isolate
+// Isolate entry point
 void doorControllerIsolateEntry(SendPort mainSendPort) {
+  print('doorControllerIsolateEntry');
   final receivePort = ReceivePort();
-  mainSendPort.send(receivePort.sendPort); // отдаём порт обратно
+
+  mainSendPort.send(receivePort.sendPort); // Giving the port back
 
   final controller = DoorControllerIsolate();
   controller.setMainPort(mainSendPort);
 
   receivePort.listen((message) {
+    print('doorControllerIsolateEntry->$message');
+
     if (message is! Map) return;
 
     final cmd = message['cmd'];
@@ -71,8 +73,8 @@ void doorControllerIsolateEntry(SendPort mainSendPort) {
         controller.post(message['event'] as String);
         break;
       case 'setHub':
-      // Hub живёт на главном изоляте, поэтому здесь его не создаём,
-      // а просто сохраняем флаг/ссылку через порт при необходимости
+      // The Hub resides on the main isolate, so we don't create it here;
+      // instead, we simply store a flag/reference via a port if needed.
         break;
       case 'getDoorState':
         mainSendPort.send({
