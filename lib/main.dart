@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'blocs/cooking_bloc.dart';
 import 'blocs/door_bloc.dart';
 import 'screens/home_screen.dart';
+import 'gui_adapter/service_adapter.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  ServiceAdapter.initInstance();
   runApp(const MyApp());
 }
 

@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../gui_adapter/service_adapter.dart';
 
 enum DoorStatus { unknown, closed, opened }
 
@@ -38,6 +39,7 @@ class DoorState extends Equatable {
 
 class DoorBloc extends Bloc<DoorEvent, DoorState> {
   DoorBloc() : super(const DoorState()) {
+    ServiceAdapter.instance()?.setDoorBloc(this);
     on<SetDoorStatus>(_onSetStatus);
     on<OpenDoor>(_onOpen);
     on<CloseDoor>(_onClose);

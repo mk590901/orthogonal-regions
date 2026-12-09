@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../gui_adapter/service_adapter.dart';
 
 enum CookingStatus { idle, heatingStart, heating, completed }
 
@@ -70,6 +71,7 @@ class CookingBloc extends Bloc<CookingEvent, CookingState> {
   int _total = 0;
 
   CookingBloc() : super(const CookingState()) {
+    ServiceAdapter.instance()?.setCookingBloc(this);
     on<StartCooking>(_onStart);
     on<StopCooking>(_onStop);
     on<_StartHeating>(_onStartHeating);
