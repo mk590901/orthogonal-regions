@@ -1,0 +1,57 @@
+import 'package:equatable/equatable.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+enum DoorStatus { unknown, closed, opened }
+
+abstract class DoorEvent extends Equatable {
+  const DoorEvent();
+
+  @override
+  List<Object> get props => [];
+}
+
+class SetDoorStatus extends DoorEvent {
+  final DoorStatus status;
+
+  const SetDoorStatus(this.status);
+
+  @override
+  List<Object> get props => [status];
+}
+
+class OpenDoor extends DoorEvent {}
+
+class CloseDoor extends DoorEvent {}
+
+class DoorState extends Equatable {
+  final DoorStatus status;
+
+  const DoorState({this.status = DoorStatus.unknown});
+
+  DoorState copyWith({DoorStatus? status}) {
+    return DoorState(status: status ?? this.status);
+  }
+
+  @override
+  List<Object> get props => [status];
+}
+
+class DoorBloc extends Bloc<DoorEvent, DoorState> {
+  DoorBloc() : super(const DoorState()) {
+    on<SetDoorStatus>(_onSetStatus);
+    on<OpenDoor>(_onOpen);
+    on<CloseDoor>(_onClose);
+  }
+
+  void _onSetStatus(SetDoorStatus event, Emitter<DoorState> emit) {
+    emit(state.copyWith(status: event.status));
+  }
+
+  void _onOpen(OpenDoor event, Emitter<DoorState> emit) {
+    emit(state.copyWith(status: DoorStatus.opened));
+  }
+
+  void _onClose(CloseDoor event, Emitter<DoorState> emit) {
+    emit(state.copyWith(status: DoorStatus.closed));
+  }
+}
