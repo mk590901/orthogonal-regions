@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../blocs/door_bloc.dart';
 import '../../blocs/cooking_bloc.dart';
+import '../../gui_adapter/service_adapter.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -11,7 +12,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Door & Cooking Control'),
+        title: const Text('Microwave Simulator'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
       body: Padding(
@@ -36,6 +37,8 @@ class HomeScreen extends StatelessWidget {
                           foregroundColor: isSelected ? Colors.white : null,
                         ),
                         onPressed: () {
+                          print('onPressed->[$status]');
+                          ServiceAdapter.instance()?.activate();
                           context.read<DoorBloc>().add(SetDoorStatus(status));
                         },
                         child: Text(_doorStatusLabel(status)),
@@ -98,7 +101,8 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   ElevatedButton(
                     onPressed: () {
-                      context.read<CookingBloc>().add(const StartCooking());
+                      context.read<CookingBloc>().add(StartCooking(
+                          durationSeconds: ServiceAdapter.instance()?.heatingTime()??60));
                     },
                     child: const Text('Start'),
                   ),
