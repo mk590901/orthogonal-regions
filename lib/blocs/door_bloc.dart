@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../gui_adapter/service_adapter.dart';
+import '../door_controller.dart';
 
 enum DoorStatus { unknown, closed, opened }
 
@@ -47,6 +48,7 @@ class DoorBloc extends Bloc<DoorEvent, DoorState> {
 
   void _onSetStatus(SetDoorStatus event, Emitter<DoorState> emit) {
     emit(state.copyWith(status: event.status));
+    test();
   }
 
   void _onOpen(OpenDoor event, Emitter<DoorState> emit) {
@@ -55,5 +57,12 @@ class DoorBloc extends Bloc<DoorEvent, DoorState> {
 
   void _onClose(CloseDoor event, Emitter<DoorState> emit) {
     emit(state.copyWith(status: DoorStatus.closed));
+  }
+
+  void test () async {
+    DoorController doorController = DoorController();
+    doorController.init();
+    await Future.delayed(Duration.zero);
+    print ('doorController->[${doorController.stateMachineState()}]');
   }
 }

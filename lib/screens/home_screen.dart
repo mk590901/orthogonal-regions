@@ -38,7 +38,7 @@ class HomeScreen extends StatelessWidget {
                         ),
                         onPressed: () {
                           print('onPressed->[$status]');
-                          ServiceAdapter.instance()?.activate();
+                          //ServiceAdapter.instance()?.activate();
                           context.read<DoorBloc>().add(SetDoorStatus(status));
                         },
                         child: Text(_doorStatusLabel(status)),
