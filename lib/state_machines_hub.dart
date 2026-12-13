@@ -8,7 +8,7 @@ class StateMachinesHub {
 
   final DoorController _doorController;
   final CookingController _cookingController;
-  late  DoorState _doorState = DoorState.unknown;
+  late  SMDoorState _doorState = SMDoorState.unknown;
 
   final _eventController = StreamController<CrossEventWrapper>.broadcast();
   late StreamSubscription _subscription;
@@ -18,6 +18,9 @@ class StateMachinesHub {
     _cookingController.setHub(this);
     createHandler();
   }
+
+  DoorController    doorController() => _doorController;
+  CookingController cookingController() => _cookingController;
 
   void createHandler() {
     _subscription = _eventController.stream.listen((eventWrapper) {
@@ -36,10 +39,10 @@ class StateMachinesHub {
 
   void processing(CrossEventWrapper eventWrapper) {
     print('StateMachinesHub: [${eventWrapper.event()}->${eventWrapper.data()}]');
-    _doorState = eventWrapper.data() as DoorState;
+    _doorState = eventWrapper.data() as SMDoorState;
   }
 
-  DoorState doorState() {
+  SMDoorState doorState() {
     return _doorState;
   }
 

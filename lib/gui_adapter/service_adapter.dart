@@ -21,24 +21,37 @@ class ServiceAdapter {
 
   ServiceAdapter() {
     print ("ServiceAdapter() instance was created");
-    //activate();
+    activate();
   }
 
-  void activate() {
+  StateMachinesHub hub() => _hub;
+
+  void activate() async {
     CookingController cookingController = CookingController();
     cookingController.setHeatingTime(_heatingTime);
     DoorController doorController = DoorController();
     _hub = StateMachinesHub(doorController, cookingController);
 
-    Future.delayed(const Duration(seconds: 1));
-    print ('cookingController->[${cookingController.stateMachineState()}]');
-    print ('doorController->[${doorController.stateMachineState()}]');
+    init();
 
+   // Future.delayed(const Duration(seconds: 1));
+   //  print ('cookingController->[${cookingController.stateMachineState()}]');
+   //  print ('doorController->[${doorController.stateMachineState()}]');
+   //
+   //  _hub.init();
+   //
+   //  print ('cookingController->[${cookingController.stateMachineState()}]');
+   //  print ('doorController->[${doorController.stateMachineState()}]');
+   //
+   //  await Future.delayed(Duration.zero);
+
+  }
+
+  void init () async {
     _hub.init();
-
-    Future.delayed(const Duration(seconds: 5));
-    print ('cookingController->[${cookingController.stateMachineState()}]');
-    print ('doorController->[${doorController.stateMachineState()}]');
+    await Future.delayed(Duration.zero);
+     print ('cookingController->[${_hub.cookingController().stateMachineState()}]');
+     print ('doorController->[${_hub.doorController().stateMachineState()}]');
 
   }
 

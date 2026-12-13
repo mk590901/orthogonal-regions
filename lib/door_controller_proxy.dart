@@ -9,12 +9,12 @@ class DoorControllerProxy {
   late ReceivePort _receivePort;
   Isolate? _isolate;
 
-  DoorState _doorState = DoorState.unknown;
+  SMDoorState _doorState = SMDoorState.unknown;
   String? _smState;
 
   //final void Function(String event, [Object? data])? onPost2Hub;
   final void Function(String event, Object? data)? onPost2Hub;
-  final void Function(DoorState state)? onStateChanged;
+  final void Function(SMDoorState state)? onStateChanged;
 
   DoorControllerProxy({
     this.onPost2Hub,
@@ -48,14 +48,14 @@ class DoorControllerProxy {
     print ('DoorControllerProxy._handleMessage->$message');
     switch (message['type']) {
       case 'stateChanged':
-        _doorState = DoorState.values[message['state'] as int];
+        _doorState = SMDoorState.values[message['state'] as int];
         onStateChanged?.call(_doorState);
         break;
       case 'post2Hub':
         onPost2Hub?.call(message['event'] as String, message['data']);
         break;
       case 'doorState':
-        _doorState = DoorState.values[message['state'] as int];
+        _doorState = SMDoorState.values[message['state'] as int];
         break;
       case 'smState':
         _smState = message['state'] as String?;
@@ -66,7 +66,7 @@ class DoorControllerProxy {
   void init() => _isolatePort.send({'cmd': 'init'});
   void post(String event) => _isolatePort.send({'cmd': 'post', 'event': event});
 
-  Future<DoorState> getDoorState() async {
+  Future<SMDoorState> getDoorState() async {
     final port = ReceivePort();
     _isolatePort.send({'cmd': 'getDoorState'});
     // можно сделать через Completer, если нужно именно Future

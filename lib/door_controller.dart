@@ -5,7 +5,7 @@ import 'door_state.dart';
 class DoorController {
   late StateMachinesHub? _hub = null;
   final DoorHelper _stateMachine = DoorHelper();
-  DoorState _doorState = DoorState.unknown;
+  SMDoorState _doorState = SMDoorState.unknown;
 
   DoorController() {
     _stateMachine.setController(this);
@@ -24,11 +24,11 @@ class DoorController {
     return _stateMachine.state();
   }
 
-  DoorState doorState() {
+  SMDoorState doorState() {
     return _doorState;
   }
 
-  void setDoorState(DoorState doorState) {
+  void setDoorState(SMDoorState doorState) {
     _doorState = doorState;
   }
 

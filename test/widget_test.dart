@@ -71,7 +71,7 @@ void main() {
       print ('* TEST "DoorController.init.closed" *');
       DoorController doorController = DoorController();
       expect(doorController, isNotNull);
-      doorController.setDoorState(DoorState.close);
+      doorController.setDoorState(SMDoorState.close);
       doorController.init();
       await Future.delayed(Duration.zero);
       expect(doorController.stateMachineState(), 'Closed');
@@ -84,7 +84,7 @@ void main() {
       print ('* TEST "DoorController.init.opened" *');
       DoorController doorController = DoorController();
       expect(doorController, isNotNull);
-      doorController.setDoorState(DoorState.open);
+      doorController.setDoorState(SMDoorState.open);
       doorController.init();
       await Future.delayed(Duration.zero);
       expect(doorController.stateMachineState(), 'Opened');
@@ -230,7 +230,7 @@ void main() {
       expect(doorController.stateMachineState(), 'Idle');
       expect(cookingController.stateMachineState(), 'Idle');
 
-      doorController.setDoorState(DoorState.close);
+      doorController.setDoorState(SMDoorState.close);
       doorController.post('CheckState');
       await Future.delayed(Duration.zero);
       expect(doorController.stateMachineState(), 'Closed');

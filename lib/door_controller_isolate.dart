@@ -7,7 +7,7 @@ import 'door_state.dart';
 class DoorControllerIsolate {
   late StateMachinesHub? _hub = null;
   final DoorHelper _stateMachine = DoorHelper();
-  DoorState _doorState = DoorState.unknown;
+  SMDoorState _doorState = SMDoorState.unknown;
   SendPort? _mainPort;
 
   DoorControllerIsolate() {
@@ -25,9 +25,9 @@ class DoorControllerIsolate {
 
   String? stateMachineState() => _stateMachine.state();
 
-  DoorState doorState() => _doorState;
+  SMDoorState doorState() => _doorState;
 
-  void setDoorState(DoorState doorState) {
+  void setDoorState(SMDoorState doorState) {
     _doorState = doorState;
     // Notifying the main isolate of a change in status.
     _mainPort?.send({

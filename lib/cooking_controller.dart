@@ -52,7 +52,7 @@ class CookingController {
     _stateMachine.run('Start');
   }
 
-  DoorState? doorState() {
+  SMDoorState? doorState() {
     return _hub?.doorState();
   }
 

@@ -1,1 +1,1 @@
-enum DoorState { unknown, open, close, undefine }
+enum SMDoorState { unknown, open, close, undefine }

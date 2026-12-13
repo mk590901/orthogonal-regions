@@ -42,19 +42,19 @@ class CookingHelper {
       return;
     }
 
-    DoorState doorState = cookingController_?.doorState() ?? DoorState.undefine;
+    SMDoorState doorState = cookingController_?.doorState() ?? SMDoorState.undefine;
 
     //print ('------- idleStart DoorState-> $doorState -------');
 
-    if (doorState == DoorState.unknown) {
+    if (doorState == SMDoorState.unknown) {
       helper_.post('Not_Ready');
     }
     else
-    if (doorState == DoorState.close) {
+    if (doorState == SMDoorState.close) {
       helper_.post('Ready_To_Start');
     }
     else
-    if (doorState == DoorState.open) {
+    if (doorState == SMDoorState.open) {
       helper_.post('Not_Ready');
     }
 

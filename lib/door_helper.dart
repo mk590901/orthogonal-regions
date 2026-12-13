@@ -39,15 +39,15 @@ class DoorHelper {
     if (doorController_ == null) {
       return;
     }
-    if (doorController_?.doorState() == DoorState.unknown) {
+    if (doorController_?.doorState() == SMDoorState.unknown) {
       helper_.post('IsUnknown');
     }
     else
-    if (doorController_?.doorState() == DoorState.close) {
+    if (doorController_?.doorState() == SMDoorState.close) {
       helper_.post('IsClose');
     }
     else
-    if (doorController_?.doorState() == DoorState.open) {
+    if (doorController_?.doorState() == SMDoorState.open) {
       helper_.post('IsOpen');
     }
     doorController_?.post2Hub('state', doorController_?.doorState());
@@ -69,7 +69,7 @@ class DoorHelper {
     if (doorController_ == null) {
       return;
     }
-    doorController_?.setDoorState(DoorState.close);
+    doorController_?.setDoorState(SMDoorState.close);
 	}
 
 	//void closedEntry([Object? data]) {
@@ -82,7 +82,7 @@ class DoorHelper {
     if (doorController_ == null) {
       return;
     }
-    doorController_?.setDoorState(DoorState.open);
+    doorController_?.setDoorState(SMDoorState.open);
 	}
 
 	//void openedEntry([Object? data]) {

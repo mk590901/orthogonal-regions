@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../gui_adapter/service_adapter.dart';
 import '../door_controller.dart';
+import '../door_state.dart';
 
 enum DoorStatus { unknown, closed, opened }
 
@@ -47,8 +48,11 @@ class DoorBloc extends Bloc<DoorEvent, DoorState> {
   }
 
   void _onSetStatus(SetDoorStatus event, Emitter<DoorState> emit) {
-    emit(state.copyWith(status: event.status));
-    test();
+    //print('$state -> ${event.status} ${state.status == event.status}');
+    if (!(state.status == event.status)) {
+      emit(state.copyWith(status: event.status));
+      ServiceAdapter.instance()?.hub().doorController().setDoorState(smState(state.status));
+    }
   }
 
   void _onOpen(OpenDoor event, Emitter<DoorState> emit) {
@@ -65,4 +69,9 @@ class DoorBloc extends Bloc<DoorEvent, DoorState> {
     await Future.delayed(Duration.zero);
     print ('doorController->[${doorController.stateMachineState()}]');
   }
+
+ SMDoorState smState(DoorStatus status) {
+   SMDoorState result = SMDoorState.unknown;
+   return result;
+ }
 }
