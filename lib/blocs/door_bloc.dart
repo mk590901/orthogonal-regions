@@ -47,20 +47,33 @@ class DoorBloc extends Bloc<DoorEvent, DoorState> {
     on<CloseDoor>(_onClose);
   }
 
-  void _onSetStatus(SetDoorStatus event, Emitter<DoorState> emit) {
-    //print('$state -> ${event.status} ${state.status == event.status}');
-    if (!(state.status == event.status)) {
-      emit(state.copyWith(status: event.status));
-      ServiceAdapter.instance()?.hub().doorController().setDoorState(smState(state.status));
+  void _onSetStatus(SetDoorStatus event, Emitter<DoorState> emit) async {
+    if (state.status == event.status) {
+      return;
+    }
+    emit(state.copyWith(status: event.status));
+    ServiceAdapter.instance()?.hub().doorController().setDoorState(smState(state.status));
+    ServiceAdapter.instance()?.hub().doorController().post('Reset');
+    ServiceAdapter.instance()?.hub().doorController().post('CheckState');
+    await Future.delayed(Duration.zero);
+    print ('cookingController->[${ServiceAdapter.instance()?.hub().cookingController().stateMachineState()}]');
+    print ('doorController->[${ServiceAdapter.instance()?.hub().doorController().stateMachineState()}]');
+ }
+
+  void _onOpen(OpenDoor event, Emitter<DoorState> emit) {
+    print ('_onOpen [${ServiceAdapter.instance()?.hub().doorController().doorState()}]');
+    if (ServiceAdapter.instance()?.hub().doorController().doorState() == SMDoorState.close) {
+      emit(state.copyWith(status: DoorStatus.opened));
+      ServiceAdapter.instance()?.hub().doorController().post('Open');
     }
   }
 
-  void _onOpen(OpenDoor event, Emitter<DoorState> emit) {
-    emit(state.copyWith(status: DoorStatus.opened));
-  }
-
   void _onClose(CloseDoor event, Emitter<DoorState> emit) {
-    emit(state.copyWith(status: DoorStatus.closed));
+    print ('_onClose [${ServiceAdapter.instance()?.hub().doorController().doorState()}]');
+    if (ServiceAdapter.instance()?.hub().doorController().doorState() == SMDoorState.open) {
+      emit(state.copyWith(status: DoorStatus.closed));
+      ServiceAdapter.instance()?.hub().doorController().post('Close');
+    }
   }
 
   void test () async {
@@ -72,6 +85,17 @@ class DoorBloc extends Bloc<DoorEvent, DoorState> {
 
  SMDoorState smState(DoorStatus status) {
    SMDoorState result = SMDoorState.unknown;
+   switch (status) {
+     case DoorStatus.unknown:
+       result = SMDoorState.unknown;
+       break;
+     case DoorStatus.closed:
+       result = SMDoorState.close;
+       break;
+     case DoorStatus.opened:
+       result = SMDoorState.open;
+       break;
+   }
    return result;
  }
 }

@@ -37,7 +37,7 @@ class HomeScreen extends StatelessWidget {
                           foregroundColor: isSelected ? Colors.white : null,
                         ),
                         onPressed: () {
-                          print('onPressed->[$status]');
+                          //print('onPressed->[$status]');
                           context.read<DoorBloc>().add(SetDoorStatus(status));
                         },
                         child: Text(_doorStatusLabel(status)),
