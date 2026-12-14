@@ -70,6 +70,12 @@ class ServiceAdapter {
     _cookingBloc = cookingBloc;
   }
 
+
+  void tick(int remainingTime) {
+    _cookingBloc?.add(Tick(remainingTime));
+  }
+
+
   int heatingTime() => _heatingTime;
 
 }

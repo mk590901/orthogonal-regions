@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:ortogonal_regions/door_state.dart';
 import '../gui_adapter/service_adapter.dart';
 
 enum CookingStatus { idle, heatingStart, heating, completed }
@@ -26,10 +27,10 @@ class StopCooking extends CookingEvent {}
 
 class _StartHeating extends CookingEvent {}
 
-class _Tick extends CookingEvent {
+class Tick extends CookingEvent {
   final int remaining;
 
-  const _Tick(this.remaining);
+  const Tick(this.remaining);
 
   @override
   List<Object> get props => [remaining];
@@ -75,24 +76,33 @@ class CookingBloc extends Bloc<CookingEvent, CookingState> {
     on<StartCooking>(_onStart);
     on<StopCooking>(_onStop);
     on<_StartHeating>(_onStartHeating);
-    on<_Tick>(_onTick);
+    on<Tick>(_onTick);
   }
 
   void _onStart(StartCooking event, Emitter<CookingState> emit) {
+
+    print ('doorState->${ServiceAdapter.instance()?.hub().doorState()}');
+
+    if (!(ServiceAdapter.instance()?.hub().doorState() == SMDoorState.close)) {
+      return;
+    }
+
     _timer?.cancel();
     _total = event.durationSeconds;
     emit(state.copyWith(
       status: CookingStatus.heatingStart,
       remainingSeconds: _total,
       totalSeconds: _total,
-      progress: 0.0,
+      progress:  0.0 /*_total.toDouble() - state.remainingSeconds*/,
     ));
 
-    Future.delayed(const Duration(milliseconds: 800), () {
-      if (!isClosed && state.status == CookingStatus.heatingStart) {
-        add(_StartHeating());
-      }
-    });
+    ServiceAdapter.instance()?.hub().cookingController().start();
+
+    // Future.delayed(const Duration(milliseconds: 800), () {
+    //   if (!isClosed && state.status == CookingStatus.heatingStart) {
+    //     add(_StartHeating());
+    //   }
+    // });
   }
 
   void _onStartHeating(_StartHeating event, Emitter<CookingState> emit) {
@@ -103,19 +113,19 @@ class CookingBloc extends Bloc<CookingEvent, CookingState> {
   void _startCountdown() {
     int remaining = _total;
     if (!isClosed) {
-      add(_Tick(remaining));
+      add(Tick(remaining));
     }
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       remaining--;
       if (!isClosed) {
-        add(_Tick(remaining));
+        add(Tick(remaining));
       } else {
         timer.cancel();
       }
     });
   }
 
-  void _onTick(_Tick event, Emitter<CookingState> emit) {
+  void _onTick(Tick event, Emitter<CookingState> emit) {
     final remaining = event.remaining;
     final progress = _total > 0 ? 1.0 - (remaining / _total) : 1.0;
 
@@ -124,7 +134,7 @@ class CookingBloc extends Bloc<CookingEvent, CookingState> {
       emit(state.copyWith(
         status: CookingStatus.completed,
         remainingSeconds: 0,
-        progress: 1.0,
+        //@progress: 1.0,
       ));
     } else {
       emit(state.copyWith(
@@ -138,6 +148,7 @@ class CookingBloc extends Bloc<CookingEvent, CookingState> {
   void _onStop(StopCooking event, Emitter<CookingState> emit) {
     _timer?.cancel();
     emit(const CookingState());
+    ServiceAdapter.instance()?.hub().cookingController().stop();
   }
 
   @override

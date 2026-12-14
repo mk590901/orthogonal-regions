@@ -37,7 +37,7 @@ class HomeScreen extends StatelessWidget {
                           foregroundColor: isSelected ? Colors.white : null,
                         ),
                         onPressed: () {
-                          //print('onPressed->[$status]');
+                          print('onPressed->[$status]');
                           context.read<DoorBloc>().add(SetDoorStatus(status));
                         },
                         child: Text(_doorStatusLabel(status)),
@@ -100,6 +100,7 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   ElevatedButton(
                     onPressed: () {
+                      //ServiceAdapter.instance()?.hub().cookingController().start();
                       context.read<CookingBloc>().add(StartCooking(
                           durationSeconds: ServiceAdapter.instance()?.heatingTime()??60));
                     },
@@ -107,6 +108,7 @@ class HomeScreen extends StatelessWidget {
                   ),
                   ElevatedButton(
                     onPressed: () {
+                      //ServiceAdapter.instance()?.hub().cookingController().stop();
                       context.read<CookingBloc>().add(StopCooking());
                     },
                     child: const Text('Stop'),

@@ -65,6 +65,7 @@ class DoorBloc extends Bloc<DoorEvent, DoorState> {
     if (ServiceAdapter.instance()?.hub().doorController().doorState() == SMDoorState.close) {
       emit(state.copyWith(status: DoorStatus.opened));
       ServiceAdapter.instance()?.hub().doorController().post('Open');
+      ServiceAdapter.instance()?.hub().doorController().post2Hub('state', SMDoorState.open);
     }
   }
 
@@ -73,6 +74,7 @@ class DoorBloc extends Bloc<DoorEvent, DoorState> {
     if (ServiceAdapter.instance()?.hub().doorController().doorState() == SMDoorState.open) {
       emit(state.copyWith(status: DoorStatus.closed));
       ServiceAdapter.instance()?.hub().doorController().post('Close');
+      ServiceAdapter.instance()?.hub().doorController().post2Hub('state', SMDoorState.close);
     }
   }
 

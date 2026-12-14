@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'cooking_helper.dart';
 import 'state_machines_hub.dart';
-import 'door_controller.dart';
 import 'door_state.dart';
+import 'gui_adapter/service_adapter.dart';
 
 class CookingController {
   late StateMachinesHub? _hub = null;
@@ -43,7 +43,7 @@ class CookingController {
   void startHeating() {
     print('CookingController.startHeating');
     _heatingTimer?.cancel();
-    startCountdown(/*_heatingTime*/);
+    startCountdown();
   }
 
   void start() {
@@ -72,11 +72,10 @@ class CookingController {
     _stateMachine.dispose();
   }
 
-  void startCountdown(/*int seconds*/) {
-   // _remainingTime = seconds;
+  void startCountdown() {
 
     // Printing the initial value
-    print('Left: $_remainingTime s');
+    //print('Left: $_remainingTime s');
 
     //late final Timer timer;
     _heatingTimer = Timer.periodic(const Duration(seconds: 1), (_) {
@@ -84,6 +83,9 @@ class CookingController {
 
       if (_remainingTime > 0) {
         print('Left: $_remainingTime s');
+
+        ServiceAdapter.instance()?.tick(_remainingTime);
+
       } else {
         print('Timer ended (0 s)');
         _remainingTime = _heatingTime;

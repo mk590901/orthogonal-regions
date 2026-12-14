@@ -40,6 +40,9 @@ class StateMachinesHub {
   void processing(CrossEventWrapper eventWrapper) {
     print('StateMachinesHub: [${eventWrapper.event()}->${eventWrapper.data()}]');
     _doorState = eventWrapper.data() as SMDoorState;
+    if (_doorState == SMDoorState.open) {
+      _cookingController.stop();
+    }
   }
 
   SMDoorState doorState() {
