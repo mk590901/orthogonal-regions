@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sizer/sizer.dart';
 import '../../blocs/door_bloc.dart';
+import '../../blocs/theme_cubit.dart';
 import '../../blocs/cooking_bloc.dart';
 import '../../gui_adapter/service_adapter.dart';
 
@@ -13,7 +14,15 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Microwave Simulator'),
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        leading: IconButton(
+          icon: Icon(Icons.brightness_6, size: 20.sp),
+          tooltip: 'Switch theme',
+          padding: EdgeInsets.only(top: 10.sp),
+          constraints: const BoxConstraints(),
+          onPressed: () => context.read<ThemeCubit>().toggleTheme(),
+        ),
+
+        //backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
       body: Padding(
         padding: EdgeInsets.all(16.sp),
