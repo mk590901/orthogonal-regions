@@ -346,7 +346,10 @@ Future<String?> showAppExitDialog(BuildContext context) {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 8.0.sp),
                 child: ElevatedButton(
-                  onPressed: () => Navigator.pop(context, 'exit'),
+                  onPressed: () {
+                    ServiceAdapter.instance()?.hub().dispose();
+                    Navigator.pop(context, 'exit');
+                    },
                   style: ElevatedButton.styleFrom(
                     minimumSize: Size(32.sp, 24.sp),
                     textStyle: TextStyle(fontSize: 16.sp),

@@ -30,20 +30,10 @@ class ServiceAdapter {
     CookingController cookingController = CookingController();
     cookingController.setHeatingTime(_heatingTime);
     DoorController doorController = DoorController();
+
     _hub = StateMachinesHub(doorController, cookingController);
 
     init();
-
-   // Future.delayed(const Duration(seconds: 1));
-   //  print ('cookingController->[${cookingController.stateMachineState()}]');
-   //  print ('doorController->[${doorController.stateMachineState()}]');
-   //
-   //  _hub.init();
-   //
-   //  print ('cookingController->[${cookingController.stateMachineState()}]');
-   //  print ('doorController->[${doorController.stateMachineState()}]');
-   //
-   //  await Future.delayed(Duration.zero);
 
   }
 
