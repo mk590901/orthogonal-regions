@@ -75,7 +75,6 @@ class ServiceAdapter {
     _cookingBloc?.add(Tick(remainingTime));
   }
 
-
   int heatingTime() => _heatingTime;
 
 }

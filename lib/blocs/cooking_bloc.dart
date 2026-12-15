@@ -25,8 +25,6 @@ class StartCooking extends CookingEvent {
 
 class StopCooking extends CookingEvent {}
 
-class _StartHeating extends CookingEvent {}
-
 class Tick extends CookingEvent {
   final int remaining;
 
@@ -75,7 +73,6 @@ class CookingBloc extends Bloc<CookingEvent, CookingState> {
     ServiceAdapter.instance()?.setCookingBloc(this);
     on<StartCooking>(_onStart);
     on<StopCooking>(_onStop);
-    on<_StartHeating>(_onStartHeating);
     on<Tick>(_onTick);
   }
 
@@ -98,31 +95,6 @@ class CookingBloc extends Bloc<CookingEvent, CookingState> {
 
     ServiceAdapter.instance()?.hub().cookingController().start();
 
-    // Future.delayed(const Duration(milliseconds: 800), () {
-    //   if (!isClosed && state.status == CookingStatus.heatingStart) {
-    //     add(_StartHeating());
-    //   }
-    // });
-  }
-
-  void _onStartHeating(_StartHeating event, Emitter<CookingState> emit) {
-    emit(state.copyWith(status: CookingStatus.heating));
-    _startCountdown();
-  }
-
-  void _startCountdown() {
-    int remaining = _total;
-    if (!isClosed) {
-      add(Tick(remaining));
-    }
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      remaining--;
-      if (!isClosed) {
-        add(Tick(remaining));
-      } else {
-        timer.cancel();
-      }
-    });
   }
 
   void _onTick(Tick event, Emitter<CookingState> emit) {

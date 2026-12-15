@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
+import 'package:sizer/sizer.dart';
 import '../../blocs/door_bloc.dart';
 import '../../blocs/cooking_bloc.dart';
 import '../../gui_adapter/service_adapter.dart';
@@ -16,7 +16,7 @@ class HomeScreen extends StatelessWidget {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: EdgeInsets.all(16.sp),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -47,7 +47,8 @@ class HomeScreen extends StatelessWidget {
                 },
               ),
             ),
-            const SizedBox(height: 16),
+
+            SizedBox(height: 16.sp),
 
             _buildPanel(
               title: 'Door Actions',
@@ -69,7 +70,8 @@ class HomeScreen extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 16),
+
+            SizedBox(height: 16.sp),
 
             _buildPanel(
               title: 'Cooking',
@@ -79,9 +81,9 @@ class HomeScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('Status: ${_cookingStatusLabel(state.status)}'),
-                      const SizedBox(height: 8),
+                      SizedBox(height: 8.sp),
                       Text('Remains: ${state.remainingSeconds} s'),
-                      const SizedBox(height: 8),
+                      SizedBox(height: 8.sp),
                       LinearProgressIndicator(
                         value: state.progress,
                         minHeight: 8,
@@ -100,7 +102,6 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   ElevatedButton(
                     onPressed: () {
-                      //ServiceAdapter.instance()?.hub().cookingController().start();
                       context.read<CookingBloc>().add(StartCooking(
                           durationSeconds: ServiceAdapter.instance()?.heatingTime()??60));
                     },
@@ -108,7 +109,6 @@ class HomeScreen extends StatelessWidget {
                   ),
                   ElevatedButton(
                     onPressed: () {
-                      //ServiceAdapter.instance()?.hub().cookingController().stop();
                       context.read<CookingBloc>().add(StopCooking());
                     },
                     child: const Text('Stop'),
@@ -126,18 +126,18 @@ class HomeScreen extends StatelessWidget {
     return Card(
       elevation: 2,
       child: Padding(
-        padding: const EdgeInsets.all(12.0),
+        padding: EdgeInsets.all(12.sp),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               title,
-              style: const TextStyle(
-                fontSize: 18,
+              style: TextStyle(
+                fontSize: 18.sp,
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: 8.sp),
             child,
           ],
         ),

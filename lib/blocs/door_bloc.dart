@@ -1,7 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../gui_adapter/service_adapter.dart';
-import '../door_controller.dart';
 import '../door_state.dart';
 
 enum DoorStatus { unknown, closed, opened }
@@ -52,52 +51,63 @@ class DoorBloc extends Bloc<DoorEvent, DoorState> {
       return;
     }
     emit(state.copyWith(status: event.status));
-    ServiceAdapter.instance()?.hub().doorController().setDoorState(smState(state.status));
+    ServiceAdapter.instance()?.hub().doorController().setDoorState(
+      smState(state.status),
+    );
     ServiceAdapter.instance()?.hub().doorController().post('Reset');
     ServiceAdapter.instance()?.hub().doorController().post('CheckState');
     await Future.delayed(Duration.zero);
-    print ('cookingController->[${ServiceAdapter.instance()?.hub().cookingController().stateMachineState()}]');
-    print ('doorController->[${ServiceAdapter.instance()?.hub().doorController().stateMachineState()}]');
- }
+    print(
+      'cookingController->[${ServiceAdapter.instance()?.hub().cookingController().stateMachineState()}]',
+    );
+    print(
+      'doorController->[${ServiceAdapter.instance()?.hub().doorController().stateMachineState()}]',
+    );
+  }
 
   void _onOpen(OpenDoor event, Emitter<DoorState> emit) {
-    print ('_onOpen [${ServiceAdapter.instance()?.hub().doorController().doorState()}]');
-    if (ServiceAdapter.instance()?.hub().doorController().doorState() == SMDoorState.close) {
+    print(
+      '_onOpen [${ServiceAdapter.instance()?.hub().doorController().doorState()}]',
+    );
+    if (ServiceAdapter.instance()?.hub().doorController().doorState() ==
+        SMDoorState.close) {
       emit(state.copyWith(status: DoorStatus.opened));
       ServiceAdapter.instance()?.hub().doorController().post('Open');
-      ServiceAdapter.instance()?.hub().doorController().post2Hub('state', SMDoorState.open);
+      ServiceAdapter.instance()?.hub().doorController().post2Hub(
+        'state',
+        SMDoorState.open,
+      );
     }
   }
 
   void _onClose(CloseDoor event, Emitter<DoorState> emit) {
-    print ('_onClose [${ServiceAdapter.instance()?.hub().doorController().doorState()}]');
-    if (ServiceAdapter.instance()?.hub().doorController().doorState() == SMDoorState.open) {
+    print(
+      '_onClose [${ServiceAdapter.instance()?.hub().doorController().doorState()}]',
+    );
+    if (ServiceAdapter.instance()?.hub().doorController().doorState() ==
+        SMDoorState.open) {
       emit(state.copyWith(status: DoorStatus.closed));
       ServiceAdapter.instance()?.hub().doorController().post('Close');
-      ServiceAdapter.instance()?.hub().doorController().post2Hub('state', SMDoorState.close);
+      ServiceAdapter.instance()?.hub().doorController().post2Hub(
+        'state',
+        SMDoorState.close,
+      );
     }
   }
 
-  void test () async {
-    DoorController doorController = DoorController();
-    doorController.init();
-    await Future.delayed(Duration.zero);
-    print ('doorController->[${doorController.stateMachineState()}]');
+  SMDoorState smState(DoorStatus status) {
+    SMDoorState result = SMDoorState.unknown;
+    switch (status) {
+      case DoorStatus.unknown:
+        result = SMDoorState.unknown;
+        break;
+      case DoorStatus.closed:
+        result = SMDoorState.close;
+        break;
+      case DoorStatus.opened:
+        result = SMDoorState.open;
+        break;
+    }
+    return result;
   }
-
- SMDoorState smState(DoorStatus status) {
-   SMDoorState result = SMDoorState.unknown;
-   switch (status) {
-     case DoorStatus.unknown:
-       result = SMDoorState.unknown;
-       break;
-     case DoorStatus.closed:
-       result = SMDoorState.close;
-       break;
-     case DoorStatus.opened:
-       result = SMDoorState.open;
-       break;
-   }
-   return result;
- }
 }
