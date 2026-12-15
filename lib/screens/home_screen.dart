@@ -21,8 +21,6 @@ class HomeScreen extends StatelessWidget {
           constraints: const BoxConstraints(),
           onPressed: () => context.read<ThemeCubit>().toggleTheme(),
         ),
-
-        //backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
       body: Padding(
         padding: EdgeInsets.all(16.sp),
@@ -102,7 +100,8 @@ class HomeScreen extends StatelessWidget {
                 },
               ),
             ),
-            const SizedBox(height: 16),
+
+            SizedBox(height: 16.sp),
 
             _buildPanel(
               title: 'Cooking Actions',
