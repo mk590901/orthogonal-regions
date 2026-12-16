@@ -66,7 +66,6 @@ class CookingState extends Equatable {
 }
 
 class CookingBloc extends Bloc<CookingEvent, CookingState> {
-  Timer? _timer;
   int _total = 0;
 
   CookingBloc() : super(const CookingState()) {
@@ -84,13 +83,13 @@ class CookingBloc extends Bloc<CookingEvent, CookingState> {
       return;
     }
 
-    _timer?.cancel();
     _total = event.durationSeconds;
+
     emit(state.copyWith(
       status: CookingStatus.heatingStart,
       remainingSeconds: _total,
       totalSeconds: _total,
-      progress:  0.0 /*_total.toDouble() - state.remainingSeconds*/,
+      progress:  0.0,
     ));
 
     ServiceAdapter.instance()?.hub().cookingController().start();
@@ -101,8 +100,9 @@ class CookingBloc extends Bloc<CookingEvent, CookingState> {
     final remaining = event.remaining;
     final progress = _total > 0 ? 1.0 - (remaining / _total) : 1.0;
 
+    print ('_onTick->$remaining');
+
     if (remaining <= 0) {
-      _timer?.cancel();
       emit(state.copyWith(
         status: CookingStatus.completed,
         remainingSeconds: 0,
@@ -118,14 +118,12 @@ class CookingBloc extends Bloc<CookingEvent, CookingState> {
   }
 
   void _onStop(StopCooking event, Emitter<CookingState> emit) {
-    _timer?.cancel();
     emit(const CookingState());
     ServiceAdapter.instance()?.hub().cookingController().stop();
   }
 
   @override
   Future<void> close() {
-    _timer?.cancel();
     return super.close();
   }
 }

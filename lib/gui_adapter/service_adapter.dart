@@ -39,7 +39,7 @@ class ServiceAdapter {
 
   void init () async {
     _hub.init();
-    await Future.delayed(Duration.zero);
+    //await Future.delayed(Duration.zero);
      print ('cookingController->[${_hub.cookingController().stateMachineState()}]');
      print ('doorController->[${_hub.doorController().stateMachineState()}]');
 
@@ -62,7 +62,7 @@ class ServiceAdapter {
 
 
   void tick(int remainingTime) {
-    _cookingBloc?.add(Tick(remainingTime));
+    _cookingBloc?.add(Tick(remainingTime-1));
   }
 
   int heatingTime() => _heatingTime;

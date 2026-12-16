@@ -2,7 +2,7 @@
     <application
         android:label="ortogonal_regions"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/microwave">
         <activity
             android:name=".MainActivity"
             android:exported="true"
