@@ -8,7 +8,7 @@ A microwave simulation has been chosen as an example. From a logical standpoint,
 
 ## Door State Machine
 
-
+Below is a scheme of the __door state machine__. During initialization, the current state of the door sensor is checked, which determines whether the system enters the __'Open'__ or __'Close'__ state. If the door is initially in an __'Unknown'__ (faulty) state, initialization must be performed again, after first setting the sensor state to either __'Opened'__ or __'Closed'__. In the application, this corresponds to the first three buttons. The __'Open'__ and __'Close'__ buttons can be used to open or close the door.
 
 <img width="630" height="765" alt="door_isolate" src="https://github.com/user-attachments/assets/7b490920-3ee6-4c7a-bb3a-610e1516d7c2" />
 
