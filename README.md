@@ -14,7 +14,7 @@ Below is a scheme of the __door state machine__. During initialization, the curr
 
 ## Cooking State Machine
 
-
+This machine is simpler. Upon a __'Start'__ event, the state of the door is checked; if the door is closed, a heating cycle begins, set for a specific duration. Once this time has elapsed—or upon receiving a __'Stop'__ event—the state machine transitions to the 'Idle' state, ready for the next process.
 
 <img width="585" height="675" alt="cooking_isolate" src="https://github.com/user-attachments/assets/4ced86da-13db-45ae-8aab-556c9b4c67e5" />
 
