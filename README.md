@@ -1,22 +1,14 @@
-# Orthogonal Regions APP
+# Orthogonal Regions App for Microwave simulation
 
-A new Flutter project.
+The presented application is a free interpretation of the concept of __orthogonal regions__. The system consists of a set of state machines that operate in parallel—remaining relatively independent of one another—while influencing each other, either directly or indirectly, through __events__.
 
-## Getting Started
+## Application Describe 
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+A microwave simulation has been chosen as an example. From a logical standpoint, this device can be described by two independent state machines: __"door"__ and  __"cooking"__.  __Cooking__ can only take place when the __door__ is _closed_. Opening the door while the microwave is running causes the cooking process to stop. The door can then be closed to resume the process—either until it reaches its scheduled end time, or until it is stopped again (by opening the door once more or by pressing the __"stop"__ button).
 
 ## Door State Machine
+
+
 
 <img width="630" height="765" alt="door_isolate" src="https://github.com/user-attachments/assets/7b490920-3ee6-4c7a-bb3a-610e1516d7c2" />
 
