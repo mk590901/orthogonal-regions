@@ -42,7 +42,7 @@ Key benefits include:
 
 1. _Explicit and clear behavioral description_
 
-Instead of scattered flags, nested __if__/__switch__ statements, and implicit dependencies, the system's behavior is defined explicitly:
+Instead of scattered flags, nested __if__ / __switch__ statements, and implicit dependencies, the system's behavior is defined explicitly:
 
 __states → events → transitions__.
 
