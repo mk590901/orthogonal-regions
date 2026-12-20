@@ -30,7 +30,13 @@ In other words, the GUI is separated from the business logic — which is instan
 
 ## GUI Movie
 
-https://github.com/user-attachments/assets/2e9249b1-59bb-4751-a7b1-e978e1b34c08
+I should note right away that the GUI follows a minimalist style and isn’t particularly elegant.
+
+https://github.com/user-attachments/assets/3b61c1c4-ac29-4cd3-b413-c005280aa02e
+
+## Notes
+
+
 
 
 
