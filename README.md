@@ -1,4 +1,4 @@
-# ortogonal_regions
+Orthogonal Regions
 
 A new Flutter project.
 
