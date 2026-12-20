@@ -36,6 +36,56 @@ https://github.com/user-attachments/assets/3b61c1c4-ac29-4cd3-b413-c005280aa02e
 
 ## Notes
 
+Here are the reasons why state machines are used in application development:
+
+Key benefits include:
+
+1. _Explicit and clear behavioral description_
+
+Instead of scattered flags, nested __if__/__switch__ statements, and implicit dependencies, the system's behavior is defined explicitly:
+
+__states → events → transitions__.
+
+This is especially important when the logic becomes complex (involving multiple modes, conditions, and asynchronous events).
+
+2. _Combating "spaghetti code"_
+
+A classic problem is logic "spreading" across various event handlers, timers, and callbacks.
+A state machine consolidates this logic in one place, making it easier to understand what the system can do at any given moment—and what is prohibited.
+
+4. _Natural handling of events_
+
+Most modern applications are event-driven, which makes the state machine model a perfect fit:
+"an event occurs → based on the current state, perform an action and, potentially, transition to a new state."
+
+6. _Predictability and reliability_
+
+* At any given time, the system is in exactly one state (or a strictly defined set of states).
+* Invalid combinations simply cannot occur.
+* It is easier to guarantee invariants (e.g., "heating cannot start while the door is open").
+
+This is particularly valuable in embedded systems, industrial controllers, medical devices, and communication protocols.
+
+5. _Simplified testing and debugging_
+   
+* Transitions can be verified systematically.
+* Scenarios are easy to reproduce (e.g., "the system was in state X when event Y occurred").
+* Writing unit tests for individual states and transitions becomes straightforward.
+* If an error occurs, it is immediately clear which state the system was in.
+
+6. _Scalability through hierarchy and parallelism_
+
+Hierarchical structures (HSM / Statecharts) and orthogonal regions allow you to:
+
+* group related states,
+* move common behavior to a higher level,
+* describe parallel aspects of a system without a combinatorial explosion of states.
+
+7. _Improved maintainability_
+
+* Adding a new mode or a reaction to an event is typically localized.
+* There is no need to hunt through dozens of places in the code where flags are being checked.
+
 
 
 
