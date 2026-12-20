@@ -14,6 +14,8 @@ Below is a scheme of the __door state machine__. During initialization, the curr
 
 ## Cooking State Machine
 
+
+
 <img width="585" height="675" alt="cooking_isolate" src="https://github.com/user-attachments/assets/4ced86da-13db-45ae-8aab-556c9b4c67e5" />
 
 
