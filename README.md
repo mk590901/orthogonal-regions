@@ -28,7 +28,7 @@ The __Hub__ is an integral part of the singleton __ServiceAdapter__ and is creat
 The __GUI__ (specifically, stateless components) interacts with the __Hub__ via __DoorBloc__ and __CookingBloc__.
 In other words, the GUI is separated from the business logic — which is instantiated as a singleton — by a layer of __BLoC__ objects.
 
-## GUI Movie
+## GUI. Movie
 
 I should note right away that the GUI follows a minimalist style and isn’t particularly elegant.
 
