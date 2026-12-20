@@ -18,6 +18,9 @@ This machine is simpler. Upon a __'Start'__ event, the state of the door is chec
 
 <img width="585" height="675" alt="cooking_isolate" src="https://github.com/user-attachments/assets/4ced86da-13db-45ae-8aab-556c9b4c67e5" />
 
+## Inside App
+
+
 
 ## Movie
 
