@@ -51,7 +51,7 @@ This is especially important when the logic becomes complex (involving multiple 
 2. _Combating "spaghetti code"_
 
 A classic problem is logic "spreading" across various event handlers, timers, and callbacks.
-A state machine consolidates this logic in one place, making it easier to understand what the system can do at any given moment—and what is prohibited.
+A state machine consolidates this logic in one place, making it easier to understand what the system can do at any given moment — and what is prohibited.
 
 4. _Natural handling of events_
 
