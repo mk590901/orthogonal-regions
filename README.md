@@ -20,7 +20,9 @@ This machine is simpler. Upon a __'Start'__ event, the state of the door is chec
 
 ## Inside App
 
-A controller serves as the facade for this helper. Controllers are organized within a __hub__, which facilitates interaction between different state machines when necessary. For example, upon receiving an __Open__ event from the door state machine, the hub sends a __Stop__ event to the cooking state machine. Furthermore, the __hub__ tracks the current state of the door as it receives events from the __door state machine__; the __cooking state machine__ can then query the __hub__ to check the __door's status__.
+A brief look at the application architecture: the state machine — along with all its transitions — is automatically generated from a scheme created in a specialized editor. This component acts as a __helper__, containing a pre-generated transition table that defines how the system moves from one state to another in response to specific events, as well as the corresponding transition functions. These functions can be edited to include custom logic — for instance, determining what additional events should be triggered based on external conditions.
+
+A __controller__ serves as the facade for this helper. Controllers are organized within a __hub__, which facilitates interaction between different state machines when necessary. For example, upon receiving an __Open__ event from the door state machine, the hub sends a __Stop__ event to the cooking state machine. Furthermore, the __hub__ tracks the current state of the door as it receives events from the __door state machine__; the __cooking state machine__ can then query the __hub__ to check the __door's status__.
 
 ## Movie
 
