@@ -24,7 +24,11 @@ A brief look at the application architecture: the state machine — along with a
 
 A __controller__ serves as the facade for this helper. Controllers are organized within a __hub__, which facilitates interaction between different state machines when necessary. For example, upon receiving an __Open__ event from the door state machine, the hub sends a __Stop__ event to the cooking state machine. Furthermore, the __hub__ tracks the current state of the door as it receives events from the __door state machine__; the __cooking state machine__ can then query the __hub__ to check the __door's status__.
 
-## Movie
+The __Hub__ is an integral part of the singleton __ServiceAdapter__ and is created and initialized when the application loads.
+The __GUI__ (specifically, stateless components) interacts with the __Hub__ via __DoorBloc__ and __CookingBloc__.
+In other words, the GUI is separated from the business logic — which is instantiated as a singleton — by a layer of __BLoC__ objects.
+
+## GUI Movie
 
 https://github.com/user-attachments/assets/2e9249b1-59bb-4751-a7b1-e978e1b34c08
 
